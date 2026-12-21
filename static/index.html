@@ -407,12 +407,14 @@
     .eq-bars span:nth-child(2) { animation-delay: 0.2s; background-color: var(--md-sys-color-secondary); }
     .eq-bars span:nth-child(3) { animation-delay: 0.4s; background-color: var(--md-sys-color-teal); }
 
-    /* Sleek streaming seek & volume sliders */
+    /* Sleek streaming seek & volume sliders (Chrome, Safari & Firefox) */
     .m3-range {
       -webkit-appearance: none;
+      -moz-appearance: none;
       appearance: none;
       background: transparent;
       cursor: pointer;
+      height: 18px;
     }
     .m3-range::-webkit-slider-runnable-track {
       height: 5px;
@@ -431,6 +433,26 @@
       transition: transform 0.14s ease;
     }
     .m3-range:hover::-webkit-slider-thumb { transform: scale(1.2); }
+    .m3-range::-moz-range-track {
+      height: 5px;
+      border-radius: 9999px;
+      background: var(--md-sys-color-surface-container-highest);
+    }
+    .m3-range::-moz-range-progress {
+      height: 5px;
+      border-radius: 9999px;
+      background: var(--md-sys-color-primary);
+    }
+    .m3-range::-moz-range-thumb {
+      width: 13px;
+      height: 13px;
+      border: none;
+      border-radius: 9999px;
+      background: var(--md-sys-color-primary);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      transition: transform 0.14s ease;
+    }
+    .m3-range:hover::-moz-range-thumb { transform: scale(1.2); }
 
     .stream-quick-tile {
       background-color: var(--md-sys-color-surface-container);
@@ -718,28 +740,31 @@
       </div>
     </header>
 
-    <main class="max-w-6xl mx-auto px-4 md:px-8 pt-8 space-y-8">
+    <main class="max-w-[1440px] mx-auto px-4 md:px-6 pt-5 space-y-5">
 
-      <!-- ==================== STUDIO VIEW ==================== -->
-      <section id="studioView" class="space-y-7">
+      <!-- ==================== 2-COLUMN HORIZONTAL WORKSPACE (STUDIO + BIBLIOTECA) ==================== -->
+      <div id="studioLibraryGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-        <!-- Tidy Hero + M3 Pill Search Bar -->
-        <div class="m3-card p-6 md:p-8 text-center space-y-5">
-          <div class="flex flex-col items-center gap-2.5">
+      <!-- ==================== STUDIO VIEW (LEFT COLUMN) ==================== -->
+      <section id="studioView" class="lg:col-span-5 space-y-4 min-w-0">
+
+        <!-- Compact M3 Hero + Pill Search Bar -->
+        <div class="m3-card p-5 md:p-6 space-y-4">
+          <div class="flex flex-col items-start gap-2">
             <div class="harmony-bar"></div>
-            <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight leading-tight max-w-2xl">
+            <h2 class="font-display text-2xl xl:text-[28px] font-bold tracking-tight leading-snug">
               Convierte, quita la guitarra y organiza tu
               <span style="color: var(--md-sys-color-primary);">Biblioteca</span>
               <span style="color: var(--md-sys-color-secondary);">Musical</span>
             </h2>
-            <p class="text-xs sm:text-sm max-w-xl" style="color: var(--md-sys-color-on-surface-variant);">
-              Pega un enlace de YouTube para extraer letra, carátula HD y generar pistas <strong>Sin Guitarra</strong>, <strong>Sin Guitarra ni Voz</strong> o <strong>Solo Guitarra</strong> ordenadas por artista.
+            <p class="text-xs leading-relaxed" style="color: var(--md-sys-color-on-surface-variant);">
+              Pega un enlace de YouTube para extraer letra, carátula HD y generar pistas <strong>Sin Guitarra</strong>, <strong>Sin Guitarra ni Voz</strong>, <strong>Solo Guitarra</strong> o <strong>Solo Voz</strong> por álbum.
             </p>
           </div>
 
           <!-- M3 Pill Search Bar -->
-          <div class="m3-searchbar max-w-2xl mx-auto p-1.5 pl-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-            <div class="flex items-center gap-3 flex-1 min-w-0">
+          <div class="m3-searchbar p-1.5 pl-3.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <div class="flex items-center gap-2.5 flex-1 min-w-0">
               <span class="msr msr-lg shrink-0" style="color: var(--md-sys-color-secondary);">smart_display</span>
               <input
                 type="url"
@@ -752,7 +777,7 @@
             <button
               id="fetchBtn"
               onclick="fetchVideoInfo()"
-              class="m3-btn-filled h-11 px-6 text-sm inline-flex items-center justify-center gap-2 shrink-0"
+              class="m3-btn-filled h-10 px-5 text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 shrink-0"
             >
               <span class="msr msr-sm">bolt</span>
               <span>Cargar canción</span>
@@ -760,16 +785,25 @@
           </div>
 
           <!-- Sample Chips -->
-          <div id="emptyState" class="flex items-center justify-center gap-2 flex-wrap">
-            <span class="text-xs font-medium" style="color: var(--md-sys-color-on-surface-variant);">Probar con:</span>
-            <button onclick="loadSample('https://www.youtube.com/watch?v=-PEB6UfL0Qk')" class="m3-chip">
-              <span class="msr msr-sm" style="color: var(--md-sys-color-primary);">music_note</span>
-              <span>Los Tres – INRI</span>
-            </button>
-            <button onclick="loadSample('https://www.youtube.com/watch?v=sQ5CFFey1g0')" class="m3-chip">
-              <span class="msr msr-sm" style="color: var(--md-sys-color-secondary);">music_note</span>
-              <span>Álvaro Henríquez – El Jefe De Jefes</span>
-            </button>
+          <div id="emptyState" class="space-y-3 pt-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-medium" style="color: var(--md-sys-color-on-surface-variant);">Probar con:</span>
+              <button onclick="loadSample('https://www.youtube.com/watch?v=-PEB6UfL0Qk')" class="m3-chip">
+                <span class="msr msr-sm" style="color: var(--md-sys-color-primary);">music_note</span>
+                <span>Los Tres – INRI</span>
+              </button>
+              <button onclick="loadSample('https://www.youtube.com/watch?v=sQ5CFFey1g0')" class="m3-chip">
+                <span class="msr msr-sm" style="color: var(--md-sys-color-secondary);">music_note</span>
+                <span>Álvaro Henríquez – El Jefe De Jefes</span>
+              </button>
+            </div>
+
+            <div class="pt-2 border-t flex items-center justify-between gap-2 flex-wrap" style="border-color: color-mix(in srgb, var(--md-sys-color-outline-variant) 40%, transparent);">
+              <span class="text-[11px]" style="color: var(--md-sys-color-on-surface-variant);">¿Quieres escuchar tus pistas con letra y cola?</span>
+              <button onclick="switchView('listen')" class="m3-btn-tonal h-8 px-3.5 text-xs inline-flex items-center gap-1.5">
+                <span class="msr msr-sm">headphones</span><span>Abrir Escuchar</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -1099,33 +1133,33 @@
 
       </section>
 
-      <!-- ==================== MI BIBLIOTECA (GESTOR DE CARPETAS) ==================== -->
-      <section id="librarySection" class="m3-card p-6 md:p-7 space-y-6">
+      <!-- ==================== MI BIBLIOTECA (RIGHT COLUMN / FULL IN BIBLIOTECA TAB) ==================== -->
+      <section id="librarySection" class="lg:col-span-7 m3-card p-5 space-y-4 min-w-0">
 
         <!-- Library Header & Toolbar -->
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b" style="border-color: color-mix(in srgb, var(--md-sys-color-outline-variant) 45%, transparent);">
-          <div class="flex items-center gap-3.5 min-w-0">
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 pb-4 border-b" style="border-color: color-mix(in srgb, var(--md-sys-color-outline-variant) 45%, transparent);">
+          <div class="flex items-center gap-3 min-w-0">
             <div
-              class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0"
+              class="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0"
               style="background-color: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container);"
             >
-              <span class="msr msr-fill msr-lg">library_music</span>
+              <span class="msr msr-fill">library_music</span>
             </div>
             <div class="min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <h3 class="font-display text-lg md:text-xl font-bold">Mi Biblioteca</h3>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="font-display text-base md:text-lg font-bold">Mi Biblioteca</h3>
                 <span
                   id="libraryStatsPill"
-                  class="text-[11px] px-3 py-0.5 rounded-full font-semibold"
+                  class="text-[11px] px-2.5 py-0.5 rounded-full font-semibold"
                   style="background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);"
                 >Cargando...</span>
               </div>
-              <nav id="libraryBreadcrumbs" class="flex items-center gap-1 text-xs flex-wrap mt-1"></nav>
+              <nav id="libraryBreadcrumbs" class="flex items-center gap-1 text-xs flex-wrap mt-0.5"></nav>
             </div>
           </div>
 
-          <div class="flex items-center gap-2.5 flex-wrap">
-            <div class="m3-searchbar h-10 px-3.5 flex items-center gap-2 flex-1 sm:w-56">
+          <div class="flex items-center gap-2 flex-wrap">
+            <div class="m3-searchbar h-9 px-3 flex items-center gap-2 flex-1 sm:w-44">
               <span class="msr msr-sm" style="color: var(--md-sys-color-on-surface-variant);">search</span>
               <input
                 type="text"
@@ -1138,15 +1172,15 @@
             </div>
 
             <div class="m3-segmented">
-              <button id="gridModeBtn" onclick="setLibraryLayout('grid')" title="Vista cuadrícula" class="m3-seg-btn active" style="height:38px; padding:0 12px;">
+              <button id="gridModeBtn" onclick="setLibraryLayout('grid')" title="Vista cuadrícula" class="m3-seg-btn active" style="height:34px; padding:0 10px;">
                 <span class="msr msr-sm">grid_view</span>
               </button>
-              <button id="listModeBtn" onclick="setLibraryLayout('list')" title="Vista lista" class="m3-seg-btn" style="height:38px; padding:0 12px;">
+              <button id="listModeBtn" onclick="setLibraryLayout('list')" title="Vista lista" class="m3-seg-btn" style="height:34px; padding:0 10px;">
                 <span class="msr msr-sm">view_list</span>
               </button>
             </div>
 
-            <button onclick="loadLibrary()" title="Actualizar biblioteca" class="m3-icon-btn-tonal">
+            <button onclick="loadLibrary()" title="Actualizar biblioteca" class="m3-icon-btn-tonal" style="width:34px; height:34px;">
               <span class="msr msr-sm">refresh</span>
             </button>
           </div>
@@ -1161,6 +1195,8 @@
         </div>
 
       </section>
+
+      </div><!-- /#studioLibraryGrid -->
 
       <!-- ==================== ESCUCHAR (STREAMING PLAYER VIEW) ==================== -->
       <section id="listenView" class="hidden space-y-6">
@@ -1651,14 +1687,37 @@
       applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
     }
 
+    function syncStudioLibraryColumns() {
+      const studioEl = document.getElementById('studioView');
+      const libEl = document.getElementById('librarySection');
+      if (!studioEl || !libEl) return;
+      const isLibraryOnly = currentView === 'library';
+      const hasVideoLoaded = !document.getElementById('videoContainer')?.classList.contains('hidden');
+
+      studioEl.classList.remove('lg:col-span-5', 'lg:col-span-7');
+      libEl.classList.remove('lg:col-span-5', 'lg:col-span-7', 'lg:col-span-12');
+
+      if (isLibraryOnly) {
+        libEl.classList.add('lg:col-span-12');
+      } else if (hasVideoLoaded) {
+        studioEl.classList.add('lg:col-span-7');
+        libEl.classList.add('lg:col-span-5');
+      } else {
+        studioEl.classList.add('lg:col-span-5');
+        libEl.classList.add('lg:col-span-7');
+      }
+    }
+
     function switchView(view) {
       currentView = view;
       const isStudio = view === 'studio';
       const isListen = view === 'listen';
       const isLibrary = view === 'library';
+      document.getElementById('studioLibraryGrid')?.classList.toggle('hidden', isListen);
       document.getElementById('studioView')?.classList.toggle('hidden', !isStudio);
       document.getElementById('librarySection')?.classList.toggle('hidden', isListen);
       document.getElementById('listenView')?.classList.toggle('hidden', !isListen);
+      syncStudioLibraryColumns();
 
       ['railStudioBtn', 'mobStudioBtn'].forEach(id => document.getElementById(id)?.classList.toggle('active', isStudio));
       ['railListenBtn', 'mobListenBtn'].forEach(id => document.getElementById(id)?.classList.toggle('active', isListen));
@@ -1667,6 +1726,9 @@
       if (isLibrary || isListen) {
         if (!libraryData) loadLibrary();
         else if (isListen) renderListenView();
+        else renderLibraryView();
+      } else if (libraryData) {
+        renderLibraryView();
       }
     }
 
@@ -1809,7 +1871,9 @@
         currentVideoData = data;
         document.getElementById('emptyState').classList.add('hidden');
         document.getElementById('videoContainer').classList.remove('hidden');
+        syncStudioLibraryColumns();
         renderVideoData(data);
+        renderLibraryView();
         fetchLyrics(data.clean_title, data.clean_artist);
       } catch (err) {
         showError(err.message);
@@ -2251,22 +2315,31 @@
       }
 
       const grid = document.createElement('div');
-      grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5';
+      const isCompactSplit = currentView === 'studio';
+      grid.className = isCompactSplit
+        ? 'grid grid-cols-1 sm:grid-cols-2 gap-3.5'
+        : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5';
 
       artists.forEach(artist => {
         const card = document.createElement('div');
-        card.className = 'm3-card m3-card-interactive p-3.5 cursor-pointer group flex flex-col gap-3';
+        card.className = isCompactSplit
+          ? 'm3-card m3-card-interactive p-2.5 cursor-pointer group flex flex-col gap-2'
+          : 'm3-card m3-card-interactive p-3.5 cursor-pointer group flex flex-col gap-3';
+        card.style.borderRadius = isCompactSplit ? '20px' : '24px';
         card.onclick = () => navigateLibrary(artist.folder, null);
 
         const media = document.createElement('div');
-        media.className = 'relative h-44 rounded-[20px] overflow-hidden';
+        media.className = isCompactSplit
+          ? 'relative h-36 rounded-[16px] overflow-hidden'
+          : 'relative h-44 rounded-[20px] overflow-hidden';
         media.style.backgroundColor = 'var(--md-sys-color-surface-container-highest)';
 
         if (artist.photo_url) {
           const img = document.createElement('img');
           img.src = artist.photo_url;
           img.alt = artist.name;
-          img.className = 'w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105';
+          img.className = 'w-full h-full object-cover transition-transform duration-500 group-hover:scale-105';
+          img.style.objectPosition = '50% 22%';
           media.appendChild(img);
         } else {
           media.innerHTML = `<div class="w-full h-full flex items-center justify-center" style="color: var(--md-sys-color-on-surface-variant);"><span class="msr msr-fill" style="font-size:48px;">folder</span></div>`;
@@ -2405,7 +2478,9 @@
       const grid = document.createElement('div');
       grid.className = libraryLayout === 'list'
         ? 'space-y-2.5'
-        : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5';
+        : (currentView === 'studio'
+            ? 'grid grid-cols-1 sm:grid-cols-2 gap-4'
+            : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5');
 
       (artist.albums || []).forEach(album => {
         const allAudio = [];
