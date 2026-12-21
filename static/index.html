@@ -663,8 +663,8 @@
                   </button>
                 </div>
 
-                <!-- 3 Color-Coded Harmonious Action Tiles -->
-                <div class="space-y-3">
+                <!-- 5 Color-Coded Harmonious Action Tiles -->
+                <div class="space-y-2.5">
                   <button
                     onclick="startBackingTrack('guitar_backing')"
                     class="m3-preset-tile w-full p-4 text-left flex items-center justify-between gap-3"
@@ -684,7 +684,7 @@
 
                   <button
                     onclick="startBackingTrack('instrumental_no_guitar')"
-                    class="m3-preset-tile w-full p-4 text-left flex items-center justify-between gap-3"
+                    class="m3-preset-tile w-full p-3.5 text-left flex items-center justify-between gap-3"
                     style="background-color: var(--md-sys-color-teal-container); color: var(--md-sys-color-on-teal-container);"
                   >
                     <div class="flex items-center gap-3.5 min-w-0">
@@ -699,21 +699,57 @@
                     <span class="msr shrink-0">arrow_forward</span>
                   </button>
 
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button
+                      onclick="startBackingTrack('solo_guitar')"
+                      class="m3-preset-tile w-full p-3.5 text-left flex items-center justify-between gap-2.5"
+                      style="background-color: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container);"
+                    >
+                      <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-black/10">
+                          <span class="msr msr-fill msr-sm">headphones</span>
+                        </div>
+                        <div class="min-w-0">
+                          <div class="text-xs font-bold">Solo Guitarra</div>
+                          <div class="text-[11px] opacity-85 truncate">Guitarra aislada</div>
+                        </div>
+                      </div>
+                      <span class="msr msr-sm shrink-0">arrow_forward</span>
+                    </button>
+
+                    <button
+                      onclick="startBackingTrack('solo_vocals')"
+                      class="m3-preset-tile w-full p-3.5 text-left flex items-center justify-between gap-2.5"
+                      style="background-color: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);"
+                    >
+                      <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-black/10">
+                          <span class="msr msr-fill msr-sm">record_voice_over</span>
+                        </div>
+                        <div class="min-w-0">
+                          <div class="text-xs font-bold">Solo Voz</div>
+                          <div class="text-[11px] opacity-85 truncate">Acapella aislada</div>
+                        </div>
+                      </div>
+                      <span class="msr msr-sm shrink-0">arrow_forward</span>
+                    </button>
+                  </div>
+
                   <button
-                    onclick="startBackingTrack('solo_guitar')"
-                    class="m3-preset-tile w-full p-4 text-left flex items-center justify-between gap-3"
-                    style="background-color: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container);"
+                    onclick="startBackingTrack('original')"
+                    class="m3-preset-tile w-full p-3.5 text-left flex items-center justify-between gap-3 border"
+                    style="background-color: var(--md-sys-color-surface-container-lowest); color: var(--md-sys-color-on-surface); border-color: var(--md-sys-color-outline-variant);"
                   >
                     <div class="flex items-center gap-3.5 min-w-0">
-                      <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-black/10">
-                        <span class="msr msr-fill">headphones</span>
+                      <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);">
+                        <span class="msr msr-fill">album</span>
                       </div>
                       <div class="min-w-0">
-                        <div class="text-sm font-bold">Solo Guitarra Aislada</div>
-                        <div class="text-xs opacity-85">Escucha únicamente la guitarra para sacar riffs y solos</div>
+                        <div class="text-sm font-bold">Versión Completa (Original)</div>
+                        <div class="text-xs" style="color: var(--md-sys-color-on-surface-variant);">Canción completa en el formato seleccionado (.M4A o .WAV)</div>
                       </div>
                     </div>
-                    <span class="msr shrink-0">arrow_forward</span>
+                    <span class="msr shrink-0" style="color: var(--md-sys-color-primary);">download</span>
                   </button>
                 </div>
               </div>
@@ -909,6 +945,9 @@
     </main>
   </div>
 
+  <!-- Hidden File Input for Custom Cover / Artist Photo Upload -->
+  <input type="file" id="customArtFileInput" accept="image/jpeg,image/png,image/webp" class="hidden" onchange="handleCustomArtSelected(event)" />
+
   <!-- ==================== M3 ENGINE CONNECTION DIALOG ==================== -->
   <div id="engineDialog" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
     <div class="m3-player-sheet w-full max-w-md p-6 space-y-4">
@@ -1046,6 +1085,12 @@
         badge: 'Solo Guitarra',
         bgVar: 'var(--md-sys-color-tertiary-container)',
         fgVar: 'var(--md-sys-color-on-tertiary-container)',
+      },
+      solo_vocals: {
+        icon: 'record_voice_over',
+        badge: 'Solo Voz',
+        bgVar: 'var(--md-sys-color-secondary-container)',
+        fgVar: 'var(--md-sys-color-on-secondary-container)',
       },
       original: {
         icon: 'album',
@@ -1730,9 +1775,15 @@
 
         const topBtns = document.createElement('div');
         topBtns.className = 'absolute top-2.5 right-2.5 flex items-center gap-1.5';
+        const uploadBtn = document.createElement('button');
+        uploadBtn.className = 'w-8 h-8 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center backdrop-blur-sm transition-colors';
+        uploadBtn.title = 'Subir foto propia para este artista';
+        uploadBtn.innerHTML = '<span class="msr msr-sm">add_a_photo</span>';
+        uploadBtn.onclick = (e) => { e.stopPropagation(); pickCustomArtwork(artist.folder, null); };
+
         const artBtn = document.createElement('button');
         artBtn.className = 'w-8 h-8 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center backdrop-blur-sm transition-colors';
-        artBtn.title = 'Actualizar foto de artista y carátulas';
+        artBtn.title = 'Buscar foto de artista automáticamente';
         artBtn.innerHTML = '<span class="msr msr-sm">auto_awesome</span>';
         artBtn.onclick = (e) => { e.stopPropagation(); refreshFolderArtwork(artist.folder, null, artBtn); };
 
@@ -1742,6 +1793,7 @@
         finderBtn.innerHTML = '<span class="msr msr-sm">folder_open</span>';
         finderBtn.onclick = (e) => { e.stopPropagation(); revealPath(artist.folder); };
 
+        topBtns.appendChild(uploadBtn);
         topBtns.appendChild(artBtn);
         topBtns.appendChild(finderBtn);
         media.appendChild(topBtns);
@@ -1815,9 +1867,14 @@
       backBtn.innerHTML = '<span class="msr msr-sm">arrow_back</span><span>Volver</span>';
       backBtn.onclick = () => navigateLibrary(null, null);
 
+      const uploadArtBtn = document.createElement('button');
+      uploadArtBtn.className = 'm3-btn-tonal h-9 px-4 text-xs inline-flex items-center gap-1.5';
+      uploadArtBtn.innerHTML = '<span class="msr msr-sm">add_a_photo</span><span>Subir foto</span>';
+      uploadArtBtn.onclick = () => pickCustomArtwork(artist.folder, null);
+
       const artBtn = document.createElement('button');
       artBtn.className = 'm3-btn-primary-tonal h-9 px-4 text-xs inline-flex items-center gap-1.5';
-      artBtn.innerHTML = '<span class="msr msr-sm">auto_awesome</span><span>Actualizar arte</span>';
+      artBtn.innerHTML = '<span class="msr msr-sm">auto_awesome</span><span>Buscar arte</span>';
       artBtn.onclick = () => refreshFolderArtwork(artist.folder, null, artBtn);
 
       const finderBtn = document.createElement('button');
@@ -1826,6 +1883,7 @@
       finderBtn.onclick = () => revealPath(artist.folder);
 
       right.appendChild(backBtn);
+      right.appendChild(uploadArtBtn);
       right.appendChild(artBtn);
       right.appendChild(finderBtn);
 
@@ -1956,9 +2014,14 @@
       backBtn.innerHTML = '<span class="msr msr-sm">arrow_back</span><span>Volver</span>';
       backBtn.onclick = () => navigateLibrary(artist.folder, null);
 
+      const uploadCoverBtn = document.createElement('button');
+      uploadCoverBtn.className = 'm3-btn-tonal h-9 px-4 text-xs inline-flex items-center gap-1.5';
+      uploadCoverBtn.innerHTML = '<span class="msr msr-sm">add_a_photo</span><span>Subir carátula</span>';
+      uploadCoverBtn.onclick = () => pickCustomArtwork(artist.folder, song.folder);
+
       const artBtn = document.createElement('button');
       artBtn.className = 'm3-btn-primary-tonal h-9 px-4 text-xs inline-flex items-center gap-1.5';
-      artBtn.innerHTML = '<span class="msr msr-sm">auto_awesome</span><span>Carátula HD</span>';
+      artBtn.innerHTML = '<span class="msr msr-sm">auto_awesome</span><span>Buscar carátula</span>';
       artBtn.onclick = () => refreshFolderArtwork(artist.folder, song.folder, artBtn);
 
       const finderBtn = document.createElement('button');
@@ -1967,6 +2030,7 @@
       finderBtn.onclick = () => revealPath(song.rel_dir);
 
       right.appendChild(backBtn);
+      right.appendChild(uploadCoverBtn);
       right.appendChild(artBtn);
       right.appendChild(finderBtn);
 
@@ -2120,6 +2184,46 @@
       btn.innerHTML = `<span class="msr msr-sm">${iconName}</span>`;
       btn.onclick = onClick;
       return btn;
+    }
+
+    let pendingArtTarget = null;
+
+    function pickCustomArtwork(artistFolder, songFolder) {
+      if (engineMode !== 'studio') return;
+      pendingArtTarget = { artist_folder: artistFolder, song_folder: songFolder };
+      const input = document.getElementById('customArtFileInput');
+      input.value = '';
+      input.click();
+    }
+
+    async function handleCustomArtSelected(event) {
+      const file = event.target.files?.[0];
+      if (!file || !pendingArtTarget) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          const resp = await fetch(engineUrl('/api/library/upload-art'), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              artist_folder: pendingArtTarget.artist_folder,
+              song_folder: pendingArtTarget.song_folder,
+              image_data_url: reader.result
+            })
+          });
+          if (!resp.ok) {
+            const err = await resp.json().catch(() => ({}));
+            showError(err.detail || 'No se pudo guardar la imagen.');
+            return;
+          }
+          await loadLibrary();
+        } catch (err) {
+          showError(err.message);
+        } finally {
+          pendingArtTarget = null;
+        }
+      };
+      reader.readAsDataURL(file);
     }
 
     async function refreshFolderArtwork(artistFolder, songFolder, btnEl) {

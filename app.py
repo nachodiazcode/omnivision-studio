@@ -88,6 +88,7 @@ MODE_LABELS = {
         " (Backing Track - Sin Guitarra ni Voz)",
     ),
     "solo_guitar": ("Solo Guitarra", " (Solo Guitarra)"),
+    "solo_vocals": ("Solo Voz", " (Solo Voz)"),
 }
 
 
@@ -108,6 +109,7 @@ class ConvertRequest(BaseModel):
         "guitar_backing",
         "instrumental_no_guitar",
         "solo_guitar",
+        "solo_vocals",
     ] = "original"
     quality: Optional[str] = "ultra"
     custom_lyrics: Optional[str] = None
@@ -118,6 +120,12 @@ class ConvertRequest(BaseModel):
 class RefreshArtRequest(BaseModel):
     artist_folder: str = Field(..., min_length=1, max_length=200)
     song_folder: Optional[str] = Field(default=None, max_length=200)
+
+
+class UploadArtRequest(BaseModel):
+    artist_folder: str = Field(..., min_length=1, max_length=200)
+    song_folder: Optional[str] = Field(default=None, max_length=200)
+    image_data_url: str = Field(..., min_length=20, max_length=15_000_000)
 
 
 def get_ytdlp_bin() -> str:
@@ -250,6 +258,8 @@ def detect_track_type(filename: str) -> tuple[str, str]:
         return "guitar_backing", "Sin Guitarra"
     if "solo guitarra" in low:
         return "solo_guitar", "Solo Guitarra"
+    if "solo voz" in low:
+        return "solo_vocals", "Solo Voz"
     if low.endswith(".mp4"):
         return "video", "Video MP4"
     return "original", "Original"
@@ -1020,6 +1030,8 @@ def convert_sync(job_id: str, req: ConvertRequest, video_id: str) -> dict:
             keep = [n for n in sources_names if n not in ("guitar", "vocals")]
         elif req.mode == "solo_guitar":
             keep = ["guitar"]
+        elif req.mode == "solo_vocals":
+            keep = ["vocals"]
         else:
             keep = sources_names
 
@@ -1571,6 +1583,88 @@ async def refresh_artwork(req: RefreshArtRequest):
 
     await asyncio.to_thread(_refresh)
     return {"status": "ok"}
+
+
+def reembed_song_cover(song_dir: Path, cover_jpeg: bytes) -> int:
+    updated = 0
+    for f in song_dir.iterdir():
+        if not f.is_file():
+            continue
+        ext = f.suffix.lower()
+        try:
+            if ext == ".m4a":
+                audio = MP4(str(f))
+                if audio.tags is None:
+                    audio.add_tags()
+                audio.tags["covr"] = [MP4Cover(cover_jpeg, imageformat=MP4Cover.FORMAT_JPEG)]
+                audio.save()
+                updated += 1
+            elif ext == ".mp3":
+                try:
+                    tags = ID3(str(f))
+                except ID3NoHeaderError:
+                    tags = ID3()
+                tags.delall("APIC")
+                tags.add(APIC(encoding=3, mime="image/jpeg", type=3, desc="Cover", data=cover_jpeg))
+                tags.save(str(f), v2_version=3)
+                updated += 1
+        except Exception as exc:
+            logger.warning("Could not re-embed cover in %s: %s", f.name, exc)
+    return updated
+
+
+@app.post("/api/library/upload-art")
+async def upload_custom_artwork(req: UploadArtRequest):
+    import base64
+
+    artist_dir = safe_resolve_under(DOWNLOAD_DIR, req.artist_folder)
+    if not artist_dir.is_dir():
+        raise HTTPException(status_code=404, detail="Carpeta de artista no encontrada.")
+
+    raw_b64 = req.image_data_url.split(",", 1)[-1].strip()
+    try:
+        raw_bytes = base64.b64decode(raw_b64)
+    except Exception:
+        raise HTTPException(status_code=400, detail="Imagen inválida.")
+
+    is_portrait = req.song_folder is None
+    square_jpeg = to_square_jpeg(raw_bytes, max_size=1200, portrait=is_portrait)
+    if not square_jpeg:
+        raise HTTPException(status_code=400, detail="No se pudo procesar la imagen (usa JPG, PNG o WebP de al menos 180px).")
+
+    def _save():
+        if req.song_folder:
+            song_dir = safe_resolve_under(artist_dir, req.song_folder)
+            if not song_dir.is_dir():
+                raise HTTPException(status_code=404, detail="Carpeta de canción no encontrada.")
+            (song_dir / "cover.jpg").write_bytes(square_jpeg)
+            sm_path = song_dir / "song_meta.json"
+            meta = {}
+            if sm_path.exists():
+                try:
+                    meta = json.loads(sm_path.read_text(encoding="utf-8"))
+                except Exception:
+                    meta = {}
+            meta["cover_source"] = "custom"
+            meta["updated_at"] = time.time()
+            sm_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+            count = reembed_song_cover(song_dir, square_jpeg)
+            return {"status": "ok", "target": "song", "embedded_tracks": count}
+
+        (artist_dir / "artist.jpg").write_bytes(square_jpeg)
+        am_path = artist_dir / "artist_meta.json"
+        meta = {}
+        if am_path.exists():
+            try:
+                meta = json.loads(am_path.read_text(encoding="utf-8"))
+            except Exception:
+                meta = {}
+        meta["photo_source"] = "custom"
+        meta["updated_at"] = time.time()
+        am_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+        return {"status": "ok", "target": "artist"}
+
+    return await asyncio.to_thread(_save)
 
 
 @app.get("/api/media/{filepath:path}")

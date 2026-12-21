@@ -124,10 +124,43 @@ def test_cached_stems_drive_folders_and_library_tree(tmp_path, monkeypatch):
         assert out_sr == sr
         assert np.allclose(wav_data, (stems["drums"] + stems["bass"]).T, atol=1e-4)
 
+        req3 = omni.ConvertRequest(
+            url=f"https://www.youtube.com/watch?v={vid}",
+            format_type="wav",
+            mode="solo_vocals",
+            custom_title="INRI",
+            custom_artist="Los Tres",
+        )
+        omni.jobs["j3"] = {"status": "processing"}
+        res3 = omni.convert_sync("j3", req3, vid)
+        vox_data, _ = sf.read(str(omni.DOWNLOAD_DIR / res3["rel_path"]), dtype="float32")
+        assert np.allclose(vox_data, stems["vocals"].T, atol=1e-4)
+
         lib = omni.build_drive_library()
         assert lib["stats"]["artists"] == 1
         assert lib["stats"]["songs"] == 1
-        assert lib["stats"]["tracks"] == 2
+        assert lib["stats"]["tracks"] == 3
         assert lib["artists"][0]["name"] == "Los Tres"
         assert lib["artists"][0]["songs"][0]["title"] == "INRI"
-        assert set(lib["artists"][0]["songs"][0]["modes"]) == {"guitar_backing", "instrumental_no_guitar"}
+        assert set(lib["artists"][0]["songs"][0]["modes"]) == {
+            "guitar_backing",
+            "instrumental_no_guitar",
+            "solo_vocals",
+        }
+
+        # Test custom cover upload and M4A re-embedding
+        import base64
+        import io
+        from PIL import Image
+
+        buf = io.BytesIO()
+        Image.new("RGB", (300, 300), color=(40, 80, 160)).save(buf, format="JPEG")
+        b64 = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+        up = client.post(
+            "/api/library/upload-art",
+            json={"artist_folder": "Los Tres", "song_folder": "INRI", "image_data_url": b64},
+        )
+        assert up.status_code == 200
+        assert up.json()["embedded_tracks"] == 1
+        assert (omni.DOWNLOAD_DIR / "Los Tres" / "INRI" / "cover.jpg").exists()
+        assert "covr" in MP4(str(m4a_path)).tags
