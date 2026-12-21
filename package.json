@@ -1,0 +1,9 @@
+{
+  "name": "omnivision-studio",
+  "version": "2.2.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@netlify/functions": "^7.1.1"
+  }
+}

@@ -1,0 +1,7 @@
+[build]
+  publish = "static"
+  command = ""
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

@@ -1,0 +1,2286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OmniVision Studio | Backing Tracks & Biblioteca Musical</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Roboto:wght@400;500;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&display=swap" rel="stylesheet">
+  <style>
+    /* ==================== MATERIAL DESIGN 3 EXPRESSIVE COLOR HARMONY ==================== */
+    /* Harmonious tetradic M3 palette: Royal Indigo (Primary) + Berry Coral (Secondary) + Warm Gold (Tertiary) + Mint Teal (Accent) */
+    :root {
+      --md-sys-color-primary: #4355B9;
+      --md-sys-color-on-primary: #FFFFFF;
+      --md-sys-color-primary-container: #DDE1FF;
+      --md-sys-color-on-primary-container: #00105C;
+
+      --md-sys-color-secondary: #B83B66;
+      --md-sys-color-on-secondary: #FFFFFF;
+      --md-sys-color-secondary-container: #FFD9E2;
+      --md-sys-color-on-secondary-container: #3F0019;
+
+      --md-sys-color-tertiary: #945F00;
+      --md-sys-color-on-tertiary: #FFFFFF;
+      --md-sys-color-tertiary-container: #FFDEA6;
+      --md-sys-color-on-tertiary-container: #301D00;
+
+      --md-sys-color-teal: #006B5B;
+      --md-sys-color-on-teal: #FFFFFF;
+      --md-sys-color-teal-container: #A4F3DF;
+      --md-sys-color-on-teal-container: #00201A;
+
+      --md-sys-color-error: #BA1A1A;
+      --md-sys-color-on-error: #FFFFFF;
+      --md-sys-color-error-container: #FFDAD6;
+      --md-sys-color-on-error-container: #410002;
+
+      --md-sys-color-surface: #FAF8FF;
+      --md-sys-color-surface-container-lowest: #FFFFFF;
+      --md-sys-color-surface-container-low: #F4F2FC;
+      --md-sys-color-surface-container: #EEECF8;
+      --md-sys-color-surface-container-high: #E8E6F3;
+      --md-sys-color-surface-container-highest: #E1DFEC;
+
+      --md-sys-color-on-surface: #1A1B24;
+      --md-sys-color-on-surface-variant: #464654;
+      --md-sys-color-outline: #767686;
+      --md-sys-color-outline-variant: #C6C5D6;
+
+      --md-elevation-1: 0 1px 3px rgba(26, 27, 36, 0.07), 0 1px 2px rgba(26, 27, 36, 0.05);
+      --md-elevation-2: 0 4px 12px rgba(67, 85, 185, 0.09), 0 1px 3px rgba(26, 27, 36, 0.08);
+      --md-elevation-3: 0 8px 24px rgba(26, 27, 36, 0.14), 0 2px 6px rgba(26, 27, 36, 0.10);
+    }
+
+    html.dark {
+      --md-sys-color-primary: #BAC3FF;
+      --md-sys-color-on-primary: #102387;
+      --md-sys-color-primary-container: #293CA0;
+      --md-sys-color-on-primary-container: #DDE1FF;
+
+      --md-sys-color-secondary: #FFB1C7;
+      --md-sys-color-on-secondary: #650B31;
+      --md-sys-color-secondary-container: #8F1F49;
+      --md-sys-color-on-secondary-container: #FFD9E2;
+
+      --md-sys-color-tertiary: #FFBA4A;
+      --md-sys-color-on-tertiary: #4E3100;
+      --md-sys-color-tertiary-container: #704700;
+      --md-sys-color-on-tertiary-container: #FFDEA6;
+
+      --md-sys-color-teal: #74DBC5;
+      --md-sys-color-on-teal: #00382E;
+      --md-sys-color-teal-container: #005144;
+      --md-sys-color-on-teal-container: #A4F3DF;
+
+      --md-sys-color-error: #FFB4AB;
+      --md-sys-color-on-error: #690005;
+      --md-sys-color-error-container: #93000A;
+      --md-sys-color-on-error-container: #FFDAD6;
+
+      --md-sys-color-surface: #12131A;
+      --md-sys-color-surface-container-lowest: #0D0E14;
+      --md-sys-color-surface-container-low: #1A1B24;
+      --md-sys-color-surface-container: #1F202B;
+      --md-sys-color-surface-container-high: #292B38;
+      --md-sys-color-surface-container-highest: #343646;
+
+      --md-sys-color-on-surface: #E4E2EE;
+      --md-sys-color-on-surface-variant: #C6C5D6;
+      --md-sys-color-outline: #908FA1;
+      --md-sys-color-outline-variant: #464654;
+
+      --md-elevation-1: 0 2px 6px rgba(0, 0, 0, 0.35);
+      --md-elevation-2: 0 6px 16px rgba(0, 0, 0, 0.45);
+      --md-elevation-3: 0 12px 28px rgba(0, 0, 0, 0.58);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background-color: var(--md-sys-color-surface);
+      background-image:
+        radial-gradient(ellipse 75% 42% at 20% -8%, color-mix(in srgb, var(--md-sys-color-primary-container) 55%, transparent), transparent 65%),
+        radial-gradient(ellipse 65% 38% at 88% -6%, color-mix(in srgb, var(--md-sys-color-secondary-container) 48%, transparent), transparent 60%),
+        radial-gradient(ellipse 50% 30% at 55% 8%, color-mix(in srgb, var(--md-sys-color-teal-container) 28%, transparent), transparent 55%);
+      background-attachment: fixed;
+      color: var(--md-sys-color-on-surface);
+      font-family: 'Roboto', system-ui, -apple-system, sans-serif;
+      transition: background-color 0.22s ease, color 0.22s ease;
+      min-height: 100vh;
+    }
+
+    .font-display { font-family: 'Outfit', 'Roboto', sans-serif; }
+
+    .msr {
+      font-family: 'Material Symbols Rounded';
+      font-weight: 400;
+      font-style: normal;
+      font-size: 20px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+      user-select: none;
+    }
+    .msr-fill { font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+    .msr-sm { font-size: 18px; }
+    .msr-lg { font-size: 24px; }
+    .msr-xl { font-size: 28px; }
+
+    .m3-card {
+      background-color: var(--md-sys-color-surface-container-low);
+      border-radius: 28px;
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
+      box-shadow: var(--md-elevation-1);
+      transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s cubic-bezier(0.2, 0, 0, 1), border-color 0.2s ease;
+    }
+    .m3-card-interactive:hover {
+      background-color: var(--md-sys-color-surface-container-high);
+      border-color: color-mix(in srgb, var(--md-sys-color-primary) 45%, transparent);
+      box-shadow: var(--md-elevation-2);
+      transform: translateY(-2px);
+    }
+
+    /* M3 Buttons */
+    .m3-btn-filled {
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      border-radius: 9999px;
+      font-weight: 600;
+      transition: filter 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+    }
+    .m3-btn-filled:hover { filter: brightness(1.07); box-shadow: var(--md-elevation-2); }
+    .m3-btn-filled:active { transform: scale(0.985); }
+
+    .m3-btn-secondary {
+      background-color: var(--md-sys-color-secondary);
+      color: var(--md-sys-color-on-secondary);
+      border-radius: 9999px;
+      font-weight: 600;
+      transition: filter 0.18s ease, box-shadow 0.18s ease;
+    }
+    .m3-btn-secondary:hover { filter: brightness(1.06); box-shadow: var(--md-elevation-1); }
+
+    .m3-btn-tonal {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      border-radius: 9999px;
+      font-weight: 600;
+      transition: filter 0.18s ease, box-shadow 0.18s ease;
+    }
+    .m3-btn-tonal:hover { filter: brightness(0.96); box-shadow: var(--md-elevation-1); }
+
+    .m3-btn-primary-tonal {
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border-radius: 9999px;
+      font-weight: 600;
+      transition: filter 0.18s ease;
+    }
+    .m3-btn-primary-tonal:hover { filter: brightness(0.96); }
+
+    .m3-btn-outlined {
+      background-color: var(--md-sys-color-surface-container-lowest);
+      color: var(--md-sys-color-on-surface);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: 9999px;
+      font-weight: 500;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .m3-btn-outlined:hover {
+      background-color: var(--md-sys-color-surface-container-high);
+      border-color: var(--md-sys-color-outline);
+    }
+
+    .m3-icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--md-sys-color-on-surface-variant);
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .m3-icon-btn:hover {
+      background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 9%, transparent);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .m3-icon-btn-tonal {
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--md-sys-color-surface-container-highest);
+      color: var(--md-sys-color-on-surface);
+      transition: filter 0.18s ease;
+    }
+    .m3-icon-btn-tonal:hover { filter: brightness(0.94); }
+
+    .m3-fab {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      box-shadow: var(--md-elevation-3);
+      transition: transform 0.18s cubic-bezier(0.2, 0, 0, 1), filter 0.18s ease;
+    }
+    .m3-fab:hover { transform: scale(1.07); filter: brightness(1.06); }
+
+    /* M3 Segmented Button */
+    .m3-segmented {
+      display: inline-flex;
+      border-radius: 9999px;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      background-color: var(--md-sys-color-surface-container-lowest);
+      overflow: hidden;
+    }
+    .m3-seg-btn {
+      height: 40px;
+      padding: 0 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--md-sys-color-on-surface-variant);
+      background: transparent;
+      border-right: 1px solid var(--md-sys-color-outline-variant);
+      transition: background-color 0.18s ease, color 0.18s ease;
+      cursor: pointer;
+    }
+    .m3-seg-btn:last-child { border-right: none; }
+    .m3-seg-btn:hover { background-color: var(--md-sys-color-surface-container); }
+    .m3-seg-btn.active {
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      font-weight: 600;
+    }
+
+    /* M3 Chips */
+    .m3-chip {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      color: var(--md-sys-color-on-surface-variant);
+      background-color: var(--md-sys-color-surface-container-lowest);
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .m3-chip:hover {
+      background-color: var(--md-sys-color-surface-container-high);
+      border-color: var(--md-sys-color-primary);
+    }
+    .m3-chip.selected {
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    /* M3 Navigation Rail */
+    .m3-rail-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      width: 72px;
+      padding: 4px 0;
+      color: var(--md-sys-color-on-surface-variant);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+    .m3-rail-pill {
+      width: 56px;
+      height: 32px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .m3-rail-item:hover .m3-rail-pill {
+      background-color: color-mix(in srgb, var(--md-sys-color-primary) 12%, transparent);
+    }
+    .m3-rail-item.active {
+      color: var(--md-sys-color-on-surface);
+      font-weight: 700;
+    }
+    .m3-rail-item.active .m3-rail-pill {
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+    }
+    .m3-rail-item.active .msr {
+      font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .m3-input {
+      background-color: var(--md-sys-color-surface-container-lowest);
+      color: var(--md-sys-color-on-surface);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: 14px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .m3-input:focus {
+      outline: none;
+      border-color: var(--md-sys-color-primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-sys-color-primary) 18%, transparent);
+    }
+    .m3-input::placeholder { color: var(--md-sys-color-on-surface-variant); opacity: 0.72; }
+
+    .m3-searchbar {
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border-radius: 9999px;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      box-shadow: var(--md-elevation-1);
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .m3-searchbar:focus-within {
+      border-color: var(--md-sys-color-primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent), var(--md-elevation-2);
+    }
+
+    .m3-preset-tile {
+      border-radius: 20px;
+      transition: filter 0.18s ease, box-shadow 0.18s ease, transform 0.15s ease;
+    }
+    .m3-preset-tile:hover { box-shadow: var(--md-elevation-2); transform: translateY(-1px); }
+
+    .m3-player-sheet {
+      background-color: var(--md-sys-color-surface-container-high);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 60%, transparent);
+      border-radius: 28px;
+      box-shadow: var(--md-elevation-3);
+    }
+
+    /* Color harmony accent bar for section headers */
+    .harmony-bar {
+      height: 4px;
+      width: 48px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, var(--md-sys-color-primary), var(--md-sys-color-secondary), var(--md-sys-color-tertiary), var(--md-sys-color-teal));
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .m3-spin { animation: spin 0.9s linear infinite; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ==================== M3 NAVIGATION RAIL (Desktop) ==================== -->
+  <aside
+    class="hidden md:flex fixed left-0 top-0 bottom-0 w-[92px] z-40 flex-col items-center justify-between py-5 border-r"
+    style="background-color: var(--md-sys-color-surface-container-low); border-color: color-mix(in srgb, var(--md-sys-color-outline-variant) 45%, transparent);"
+  >
+    <div class="flex flex-col items-center gap-6">
+      <button
+        onclick="switchView('studio')"
+        title="OmniVision Studio"
+        class="w-14 h-14 rounded-2xl flex items-center justify-center shadow-md transition-transform hover:scale-105"
+        style="background: linear-gradient(135deg, var(--md-sys-color-primary), var(--md-sys-color-secondary)); color: #FFFFFF;"
+      >
+        <span class="msr msr-fill msr-xl">music_note</span>
+      </button>
+
+      <nav class="flex flex-col items-center gap-3">
+        <button id="railStudioBtn" onclick="switchView('studio')" class="m3-rail-item active">
+          <div class="m3-rail-pill"><span class="msr msr-lg">graphic_eq</span></div>
+          <span>Estudio</span>
+        </button>
+
+        <button id="railLibraryBtn" onclick="switchView('library')" class="m3-rail-item">
+          <div class="m3-rail-pill">
+            <span class="msr msr-lg">library_music</span>
+            <span
+              id="libraryCountBadge"
+              class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1.5 rounded-full text-[10px] font-bold flex items-center justify-center"
+              style="background-color: var(--md-sys-color-secondary); color: var(--md-sys-color-on-secondary);"
+            >0</span>
+          </div>
+          <span>Biblioteca</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="flex flex-col items-center gap-2">
+      <button onclick="openDownloadsFolder()" title="Abrir carpeta de archivos" class="m3-icon-btn">
+        <span class="msr">folder_open</span>
+      </button>
+      <button id="themeToggleBtn" onclick="toggleTheme()" title="Cambiar tema Claro / Oscuro" class="m3-icon-btn">
+        <span id="themeIcon" class="msr">dark_mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== M3 BOTTOM NAV BAR (Mobile) ==================== -->
+  <nav
+    class="md:hidden fixed bottom-0 inset-x-0 h-[72px] z-40 flex items-center justify-around border-t px-2"
+    style="background-color: var(--md-sys-color-surface-container-low); border-color: color-mix(in srgb, var(--md-sys-color-outline-variant) 50%, transparent);"
+  >
+    <button id="mobStudioBtn" onclick="switchView('studio')" class="m3-rail-item active">
+      <div class="m3-rail-pill"><span class="msr">graphic_eq</span></div>
+      <span>Estudio</span>
+    </button>
+    <button id="mobLibraryBtn" onclick="switchView('library')" class="m3-rail-item">
+      <div class="m3-rail-pill">
+        <span class="msr">library_music</span>
+        <span
+          id="libraryCountBadgeMobile"
+          class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-bold flex items-center justify-center"
+          style="background-color: var(--md-sys-color-secondary); color: var(--md-sys-color-on-secondary);"
+        >0</span>
+      </div>
+      <span>Biblioteca</span>
+    </button>
+    <button onclick="openDownloadsFolder()" class="m3-rail-item">
+      <div class="m3-rail-pill"><span class="msr">folder_open</span></div>
+      <span>Carpeta</span>
+    </button>
+    <button onclick="toggleTheme()" class="m3-rail-item">
+      <div class="m3-rail-pill"><span id="themeIconMobile" class="msr">dark_mode</span></div>
+      <span>Tema</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <div class="md:pl-[92px] pb-28 md:pb-24 min-h-screen">
+
+    <!-- M3 Top App Bar -->
+    <header
+      class="sticky top-0 z-30 h-16 px-4 md:px-8 flex items-center justify-between gap-3 border-b"
+      style="background-color: color-mix(in srgb, var(--md-sys-color-surface) 90%, transparent); backdrop-filter: blur(14px); border-color: color-mix(in srgb, var(--md-sys-color-outline-variant) 35%, transparent);"
+    >
+      <div class="flex items-center gap-3 min-w-0">
+        <h1 class="font-display text-xl font-bold tracking-tight truncate">OmniVision Studio</h1>
+        <span
+          class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold"
+          style="background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);"
+        >
+          <span class="msr msr-sm">graphic_eq</span>
+          <span>Backing Tracks 6-Stem</span>
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="gpuStatusPill"
+          onclick="toggleEngineDialog()"
+          title="Ver o configurar motor de conversión"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-opacity hover:opacity-90"
+          style="background-color: var(--md-sys-color-teal-container); color: var(--md-sys-color-on-teal-container);"
+        >
+          <span class="msr msr-sm msr-fill">memory</span>
+          <span>GPU Local</span>
+        </button>
+        <button onclick="openDownloadsFolder()" class="hidden sm:inline-flex m3-btn-outlined h-9 px-3.5 text-xs items-center gap-1.5">
+          <span class="msr msr-sm" style="color: var(--md-sys-color-tertiary);">folder_open</span>
+          <span>Abrir carpeta</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 md:px-8 pt-8 space-y-8">
+
+      <!-- ==================== STUDIO VIEW ==================== -->
+      <section id="studioView" class="space-y-7">
+
+        <!-- Tidy Hero + M3 Pill Search Bar -->
+        <div class="m3-card p-6 md:p-8 text-center space-y-5">
+          <div class="flex flex-col items-center gap-2.5">
+            <div class="harmony-bar"></div>
+            <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight leading-tight max-w-2xl">
+              Convierte, quita la guitarra y organiza tu
+              <span style="color: var(--md-sys-color-primary);">Biblioteca</span>
+              <span style="color: var(--md-sys-color-secondary);">Musical</span>
+            </h2>
+            <p class="text-xs sm:text-sm max-w-xl" style="color: var(--md-sys-color-on-surface-variant);">
+              Pega un enlace de YouTube para extraer letra, carátula HD y generar pistas <strong>Sin Guitarra</strong>, <strong>Sin Guitarra ni Voz</strong> o <strong>Solo Guitarra</strong> ordenadas por artista.
+            </p>
+          </div>
+
+          <!-- M3 Pill Search Bar -->
+          <div class="m3-searchbar max-w-2xl mx-auto p-1.5 pl-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <div class="flex items-center gap-3 flex-1 min-w-0">
+              <span class="msr msr-lg shrink-0" style="color: var(--md-sys-color-secondary);">smart_display</span>
+              <input
+                type="url"
+                id="urlInput"
+                placeholder="Pega aquí un enlace de YouTube..."
+                class="w-full bg-transparent text-sm py-2 focus:outline-none"
+                style="color: var(--md-sys-color-on-surface);"
+              />
+            </div>
+            <button
+              id="fetchBtn"
+              onclick="fetchVideoInfo()"
+              class="m3-btn-filled h-11 px-6 text-sm inline-flex items-center justify-center gap-2 shrink-0"
+            >
+              <span class="msr msr-sm">bolt</span>
+              <span>Cargar canción</span>
+            </button>
+          </div>
+
+          <!-- Sample Chips -->
+          <div id="emptyState" class="flex items-center justify-center gap-2 flex-wrap">
+            <span class="text-xs font-medium" style="color: var(--md-sys-color-on-surface-variant);">Probar con:</span>
+            <button onclick="loadSample('https://www.youtube.com/watch?v=-PEB6UfL0Qk')" class="m3-chip">
+              <span class="msr msr-sm" style="color: var(--md-sys-color-primary);">music_note</span>
+              <span>Los Tres – INRI</span>
+            </button>
+            <button onclick="loadSample('https://www.youtube.com/watch?v=sQ5CFFey1g0')" class="m3-chip">
+              <span class="msr msr-sm" style="color: var(--md-sys-color-secondary);">music_note</span>
+              <span>Álvaro Henríquez – El Jefe De Jefes</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Error Banner -->
+        <div
+          id="errorAlert"
+          class="hidden p-4 rounded-2xl text-sm flex items-center gap-3"
+          style="background-color: var(--md-sys-color-error-container); color: var(--md-sys-color-on-error-container);"
+        >
+          <span class="msr shrink-0">error</span>
+          <span id="errorMessage" class="font-medium">Ha ocurrido un error.</span>
+        </div>
+
+        <!-- Active Loaded Track Workspace -->
+        <div id="videoContainer" class="hidden space-y-6">
+
+          <!-- Track Summary Card -->
+          <div class="m3-card p-5 md:p-6">
+            <div class="flex flex-col md:flex-row gap-6 items-start">
+              <div class="relative w-full md:w-72 shrink-0 rounded-[20px] overflow-hidden" style="background-color: var(--md-sys-color-surface-container-highest);">
+                <img id="videoThumb" src="" alt="Carátula" class="w-full aspect-video object-cover">
+                <span id="videoDuration" class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-black/75 text-white">00:00</span>
+                <div class="absolute top-2.5 left-2.5 flex gap-1.5" id="resolutionBadges"></div>
+              </div>
+
+              <div class="flex-1 min-w-0 w-full space-y-3">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <img id="previewArtistAvatar" src="" alt="" class="hidden w-8 h-8 rounded-full object-cover shrink-0">
+                  <span id="videoAuthor" class="text-xs font-bold uppercase tracking-wider" style="color: var(--md-sys-color-primary);">Canal</span>
+                  <span
+                    id="stemCacheBadge"
+                    class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold"
+                    style="background-color: var(--md-sys-color-teal-container); color: var(--md-sys-color-on-teal-container);"
+                  >
+                    <span class="msr msr-sm">bolt</span> Stems en caché (~2s)
+                  </span>
+                </div>
+
+                <h3 id="videoTitle" class="font-display text-xl font-bold leading-snug">Título</h3>
+
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span class="m3-chip" style="pointer-events:none;">
+                    <span class="msr msr-sm">visibility</span><span id="videoViews">— vistas</span>
+                  </span>
+                  <span class="m3-chip" style="pointer-events:none;">
+                    <span class="msr msr-sm">schedule</span><span id="videoDurationText">--:--</span>
+                  </span>
+                  <span
+                    id="destFolderPreview"
+                    class="inline-flex items-center gap-1.5 h-8 px-3 rounded-[10px] text-xs font-semibold"
+                    style="background-color: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container);"
+                  >
+                    <span class="msr msr-sm msr-fill">folder</span>
+                    <span id="destFolderText">Biblioteca / Artista / Canción</span>
+                  </span>
+                  <span
+                    id="lyricsBadge"
+                    class="hidden inline-flex items-center gap-1 h-8 px-3 rounded-[10px] text-xs font-semibold"
+                    style="background-color: var(--md-sys-color-teal-container); color: var(--md-sys-color-on-teal-container);"
+                  >
+                    <span class="msr msr-sm">check_circle</span><span>Letra lista</span>
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                  <div>
+                    <label class="block text-[11px] font-medium mb-1 px-1" style="color: var(--md-sys-color-on-surface-variant);">Carpeta de Canción / Título</label>
+                    <input type="text" id="tagTitle" oninput="updateDestPreview()" class="m3-input w-full px-3.5 py-2.5 text-xs font-medium" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-medium mb-1 px-1" style="color: var(--md-sys-color-on-surface-variant);">Carpeta de Artista</label>
+                    <input type="text" id="tagArtist" oninput="updateDestPreview()" class="m3-input w-full px-3.5 py-2.5 text-xs font-medium" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Balanced 2-Column Studio Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- Left (6 cols): Backing Track Studio -->
+            <div class="lg:col-span-6 space-y-5">
+              <div class="m3-card p-6 space-y-4">
+                <div class="flex items-center gap-3">
+                  <div
+                    class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0"
+                    style="background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);"
+                  >
+                    <span class="msr msr-fill msr-lg">graphic_eq</span>
+                  </div>
+                  <div>
+                    <h4 class="font-display text-base font-bold">Estudio Backing Track</h4>
+                    <p class="text-xs" style="color: var(--md-sys-color-on-surface-variant);">Separación 6-Stem en GPU local · elige formato y pista</p>
+                  </div>
+                </div>
+
+                <!-- M3 Segmented Format Selector -->
+                <div class="m3-segmented w-full">
+                  <button id="fmtM4aBtn" onclick="setBackingFormat('m4a')" class="m3-seg-btn active flex-1">
+                    <span id="fmtM4aCheck" class="msr msr-sm">check</span>
+                    <span>.M4A HD (Con Letra)</span>
+                  </button>
+                  <button id="fmtWavBtn" onclick="setBackingFormat('wav')" class="m3-seg-btn flex-1">
+                    <span id="fmtWavCheck" class="msr msr-sm hidden">check</span>
+                    <span>.WAV (24-bit DAW)</span>
+                  </button>
+                </div>
+
+                <!-- 3 Color-Coded Harmonious Action Tiles -->
+                <div class="space-y-3">
+                  <button
+                    onclick="startBackingTrack('guitar_backing')"
+                    class="m3-preset-tile w-full p-4 text-left flex items-center justify-between gap-3"
+                    style="background-color: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary);"
+                  >
+                    <div class="flex items-center gap-3.5 min-w-0">
+                      <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-white/15">
+                        <span class="msr msr-fill">music_off</span>
+                      </div>
+                      <div class="min-w-0">
+                        <div class="text-sm font-bold">Guitar Backing Track (Sin Guitarra)</div>
+                        <div class="text-xs opacity-90">Voz, batería, bajo y teclado · quita la guitarra</div>
+                      </div>
+                    </div>
+                    <span class="msr shrink-0">arrow_forward</span>
+                  </button>
+
+                  <button
+                    onclick="startBackingTrack('instrumental_no_guitar')"
+                    class="m3-preset-tile w-full p-4 text-left flex items-center justify-between gap-3"
+                    style="background-color: var(--md-sys-color-teal-container); color: var(--md-sys-color-on-teal-container);"
+                  >
+                    <div class="flex items-center gap-3.5 min-w-0">
+                      <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-black/10">
+                        <span class="msr msr-fill">mic_off</span>
+                      </div>
+                      <div class="min-w-0">
+                        <div class="text-sm font-bold">Sin Guitarra ni Voz</div>
+                        <div class="text-xs opacity-85">Base instrumental pura (batería, bajo y teclado)</div>
+                      </div>
+                    </div>
+                    <span class="msr shrink-0">arrow_forward</span>
+                  </button>
+
+                  <button
+                    onclick="startBackingTrack('solo_guitar')"
+                    class="m3-preset-tile w-full p-4 text-left flex items-center justify-between gap-3"
+                    style="background-color: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container);"
+                  >
+                    <div class="flex items-center gap-3.5 min-w-0">
+                      <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-black/10">
+                        <span class="msr msr-fill">headphones</span>
+                      </div>
+                      <div class="min-w-0">
+                        <div class="text-sm font-bold">Solo Guitarra Aislada</div>
+                        <div class="text-xs opacity-85">Escucha únicamente la guitarra para sacar riffs y solos</div>
+                      </div>
+                    </div>
+                    <span class="msr shrink-0">arrow_forward</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Progress & Ready Card -->
+              <div id="conversionStatusBox" class="hidden m3-card p-5 space-y-3" style="background-color: var(--md-sys-color-surface-container-high);">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span id="conversionStatusText" class="font-bold">Procesando...</span>
+                  <span id="conversionPercent" class="font-mono font-bold shrink-0" style="color: var(--md-sys-color-primary);">0%</span>
+                </div>
+                <div class="w-full h-2 rounded-full overflow-hidden" style="background-color: var(--md-sys-color-surface-container-highest);">
+                  <div id="conversionProgressBar" class="h-2 rounded-full transition-all duration-300" style="width: 8%; background-color: var(--md-sys-color-primary);"></div>
+                </div>
+
+                <div id="downloadReadyBtnContainer" class="hidden pt-2 space-y-3">
+                  <div class="flex items-center gap-3">
+                    <img id="readyCoverThumb" src="" alt="" class="hidden w-12 h-12 rounded-2xl object-cover shrink-0">
+                    <div class="min-w-0">
+                      <div id="readyFileName" class="text-xs font-bold truncate"></div>
+                      <div id="readyFolderInfo" class="text-[11px] font-semibold truncate" style="color: var(--md-sys-color-tertiary);"></div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <button id="playReadyBtn" onclick="playCurrentReadyFile()" class="hidden m3-btn-filled h-9 px-4 text-xs inline-flex items-center gap-1.5">
+                      <span class="msr msr-sm msr-fill">play_arrow</span><span>Reproducir</span>
+                    </button>
+                    <a id="downloadFileLink" href="#" download class="m3-btn-primary-tonal h-9 px-4 text-xs inline-flex items-center gap-1.5">
+                      <span class="msr msr-sm">download</span><span>Descargar</span>
+                    </a>
+                    <button onclick="openReadyInLibrary()" class="m3-btn-tonal h-9 px-4 text-xs inline-flex items-center gap-1.5">
+                      <span class="msr msr-sm">library_music</span><span>Ver en Biblioteca</span>
+                    </button>
+                    <button id="revealFinderBtn" onclick="revealCurrentFile()" class="m3-btn-outlined h-9 px-3.5 text-xs inline-flex items-center gap-1.5">
+                      <span class="msr msr-sm">folder_open</span><span>Carpeta</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right (6 cols): Lyrics + Direct Original Download -->
+            <div class="lg:col-span-6 space-y-5">
+
+              <!-- Lyrics Card -->
+              <div class="m3-card p-6 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div
+                      class="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0"
+                      style="background-color: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);"
+                    >
+                      <span class="msr msr-fill">lyrics</span>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <h4 class="font-display text-sm font-bold">Letra de la Canción</h4>
+                        <span id="lyricsFoundIndicator" class="text-[11px] px-2.5 py-0.5 rounded-full font-semibold" style="background-color: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface-variant);">Esperando...</span>
+                      </div>
+                      <p class="text-[11px]" style="color: var(--md-sys-color-on-surface-variant);">Se incrusta en las etiquetas de tus archivos .m4a y .mp3</p>
+                    </div>
+                  </div>
+                  <button onclick="refreshLyrics()" class="m3-btn-outlined h-8 px-3 text-xs inline-flex items-center gap-1 shrink-0">
+                    <span class="msr msr-sm">refresh</span><span>Buscar</span>
+                  </button>
+                </div>
+
+                <div class="relative">
+                  <textarea
+                    id="lyricsTextarea"
+                    rows="5"
+                    oninput="updateLyricsReadyState()"
+                    placeholder="Aquí aparecerá la letra de LRCLIB, o puedes pegarla manualmente..."
+                    class="m3-input w-full p-3.5 text-xs leading-relaxed font-mono resize-y"
+                  ></textarea>
+                  <div id="lyricsLoadingOverlay" class="hidden absolute inset-0 rounded-[14px] flex items-center justify-center gap-2 text-xs font-semibold" style="background-color: color-mix(in srgb, var(--md-sys-color-surface) 84%, transparent); color: var(--md-sys-color-primary);">
+                    <span class="msr m3-spin">progress_activity</span>
+                    <span>Buscando letra...</span>
+                  </div>
+                </div>
+                <div id="lyricsReadyRow" class="hidden text-xs font-semibold flex items-center gap-1.5" style="color: var(--md-sys-color-teal);">
+                  <span class="msr msr-sm msr-fill">check_circle</span>
+                  <span>Letra lista para incrustar en archivos de audio</span>
+                </div>
+              </div>
+
+              <!-- Direct Original Downloads Card -->
+              <div class="m3-card p-6 space-y-3.5">
+                <div class="flex items-center gap-3">
+                  <div
+                    class="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0"
+                    style="background-color: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);"
+                  >
+                    <span class="msr msr-fill">download</span>
+                  </div>
+                  <div>
+                    <h4 class="font-display text-sm font-bold">Descarga Directa (Canción Original)</h4>
+                    <p class="text-[11px]" style="color: var(--md-sys-color-on-surface-variant);">Sin separar stems · carátula oficial HD y letra incrustada</p>
+                  </div>
+                </div>
+
+                <button
+                  onclick="startConversion('m4a', 'original')"
+                  class="m3-btn-secondary w-full h-11 px-4 text-xs flex items-center justify-between"
+                >
+                  <span class="inline-flex items-center gap-2">
+                    <span class="msr msr-sm msr-fill">album</span>
+                    <span>Audio M4A HD (AAC 256k + Carátula + Letra)</span>
+                  </span>
+                  <span class="msr msr-sm">download</span>
+                </button>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button onclick="startConversion('mp3', 'original')" class="m3-btn-outlined h-10 px-3 text-xs inline-flex items-center justify-center gap-1.5">
+                    <span class="msr msr-sm" style="color: var(--md-sys-color-primary);">audio_file</span>
+                    <span>MP3 320k</span>
+                  </button>
+                  <button onclick="startConversion('mp4', 'original')" class="m3-btn-outlined h-10 px-3 text-xs inline-flex items-center justify-center gap-1.5">
+                    <span class="msr msr-sm" style="color: var(--md-sys-color-secondary);">movie</span>
+                    <span>Video MP4</span>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================== MI BIBLIOTECA (GESTOR DE CARPETAS) ==================== -->
+      <section id="librarySection" class="m3-card p-6 md:p-7 space-y-6">
+
+        <!-- Library Header & Toolbar -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b" style="border-color: color-mix(in srgb, var(--md-sys-color-outline-variant) 45%, transparent);">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div
+              class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0"
+              style="background-color: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container);"
+            >
+              <span class="msr msr-fill msr-lg">library_music</span>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <h3 class="font-display text-lg md:text-xl font-bold">Mi Biblioteca</h3>
+                <span
+                  id="libraryStatsPill"
+                  class="text-[11px] px-3 py-0.5 rounded-full font-semibold"
+                  style="background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);"
+                >Cargando...</span>
+              </div>
+              <nav id="libraryBreadcrumbs" class="flex items-center gap-1 text-xs flex-wrap mt-1"></nav>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <div class="m3-searchbar h-10 px-3.5 flex items-center gap-2 flex-1 sm:w-56">
+              <span class="msr msr-sm" style="color: var(--md-sys-color-on-surface-variant);">search</span>
+              <input
+                type="text"
+                id="librarySearchInput"
+                oninput="renderLibraryView()"
+                placeholder="Buscar artista o pista..."
+                class="w-full bg-transparent text-xs focus:outline-none"
+                style="color: var(--md-sys-color-on-surface);"
+              />
+            </div>
+
+            <div class="m3-segmented">
+              <button id="gridModeBtn" onclick="setLibraryLayout('grid')" title="Vista cuadrícula" class="m3-seg-btn active" style="height:38px; padding:0 12px;">
+                <span class="msr msr-sm">grid_view</span>
+              </button>
+              <button id="listModeBtn" onclick="setLibraryLayout('list')" title="Vista lista" class="m3-seg-btn" style="height:38px; padding:0 12px;">
+                <span class="msr msr-sm">view_list</span>
+              </button>
+            </div>
+
+            <button onclick="loadLibrary()" title="Actualizar biblioteca" class="m3-icon-btn-tonal">
+              <span class="msr msr-sm">refresh</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Folder Browser -->
+        <div id="libraryContent" class="min-h-[180px]">
+          <div class="py-12 text-center text-xs flex items-center justify-center gap-2" style="color: var(--md-sys-color-on-surface-variant);">
+            <span class="msr m3-spin">progress_activity</span>
+            <span>Cargando tu biblioteca...</span>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== M3 ENGINE CONNECTION DIALOG ==================== -->
+  <div id="engineDialog" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+    <div class="m3-player-sheet w-full max-w-md p-6 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl flex items-center justify-center" style="background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);">
+            <span class="msr msr-fill">dns</span>
+          </div>
+          <div>
+            <h3 class="font-display text-base font-bold">Motor de Conversión & Biblioteca</h3>
+            <p id="engineDialogStatus" class="text-xs" style="color: var(--md-sys-color-on-surface-variant);">Verificando conexión...</p>
+          </div>
+        </div>
+        <button onclick="toggleEngineDialog()" class="m3-icon-btn" style="width:36px;height:36px;">
+          <span class="msr msr-sm">close</span>
+        </button>
+      </div>
+
+      <p class="text-xs leading-relaxed" style="color: var(--md-sys-color-on-surface-variant);">
+        En la web, la búsqueda de videos y letras funciona directo en la nube. Para <strong>Backing Tracks (Demucs 6-Stem)</strong> y <strong>Mi Biblioteca</strong> local, ejecuta <code>Iniciar OmniVision.command</code> en tu equipo (se conecta solo en <code>http://localhost:8000</code>) o pega una URL de servidor.
+      </p>
+
+      <div>
+        <label class="block text-[11px] font-medium mb-1 px-1" style="color: var(--md-sys-color-on-surface-variant);">URL del Motor (opcional):</label>
+        <input
+          type="url"
+          id="engineUrlInput"
+          placeholder="http://localhost:8000 (auto) o https://..."
+          class="m3-input w-full px-3.5 py-2.5 text-xs font-mono"
+        />
+      </div>
+
+      <div class="flex items-center justify-between gap-2 pt-1 flex-wrap">
+        <button onclick="resetEngineAuto()" class="m3-btn-outlined h-9 px-3.5 text-xs inline-flex items-center gap-1.5">
+          <span class="msr msr-sm">refresh</span><span>Detectar local</span>
+        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleEngineDialog()" class="m3-btn-outlined h-9 px-4 text-xs">Cancelar</button>
+          <button onclick="saveEngineUrl()" class="m3-btn-filled h-9 px-5 text-xs">Guardar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== M3 DOCKED PRACTICE PLAYER SHEET ==================== -->
+  <div id="dockedPlayer" class="hidden fixed bottom-[80px] md:bottom-5 left-4 right-4 md:left-[108px] md:right-6 z-50 max-w-4xl mx-auto m3-player-sheet p-4">
+    <div class="flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div
+            class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 overflow-hidden"
+            style="background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);"
+          >
+            <img id="dockedCoverImg" src="" alt="" class="hidden w-full h-full object-cover">
+            <span id="dockedCoverIcon" class="msr msr-fill msr-lg">music_note</span>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span id="dockedTrackTitle" class="text-sm font-bold truncate">Reproduciendo...</span>
+              <span
+                id="dockedTrackExt"
+                class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase shrink-0"
+                style="background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);"
+              >M4A</span>
+            </div>
+            <p id="dockedTrackSubtitle" class="text-xs truncate" style="color: var(--md-sys-color-on-surface-variant);">Reproductor de práctica</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0 flex-wrap justify-end">
+          <button onclick="seekPlayer(-5)" title="Retroceder 5 segundos" class="m3-icon-btn-tonal" style="width:36px; height:36px;">
+            <span class="msr msr-sm">replay_5</span>
+          </button>
+          <button onclick="seekPlayer(5)" title="Adelantar 5 segundos" class="m3-icon-btn-tonal" style="width:36px; height:36px;">
+            <span class="msr msr-sm">forward_5</span>
+          </button>
+
+          <div class="m3-segmented">
+            <button onclick="setPlaybackRate(0.75)" data-rate="0.75" class="rate-btn m3-seg-btn" style="height:34px; padding:0 10px; font-size:11px;">0.75x</button>
+            <button onclick="setPlaybackRate(0.85)" data-rate="0.85" class="rate-btn m3-seg-btn" style="height:34px; padding:0 10px; font-size:11px;">0.85x</button>
+            <button onclick="setPlaybackRate(1)" data-rate="1" class="rate-btn m3-seg-btn active" style="height:34px; padding:0 10px; font-size:11px;">1x</button>
+          </div>
+
+          <button id="loopToggleBtn" onclick="toggleLoop()" title="Repetir pista en bucle" class="m3-chip" style="height:34px;">
+            <span class="msr msr-sm">repeat</span>
+            <span class="hidden sm:inline">Bucle</span>
+          </button>
+
+          <button onclick="closeDockedPlayer()" title="Cerrar reproductor" class="m3-icon-btn" style="width:36px; height:36px;">
+            <span class="msr msr-sm">close</span>
+          </button>
+        </div>
+      </div>
+
+      <audio id="globalAudioPlayer" controls class="w-full h-10"></audio>
+    </div>
+  </div>
+
+  <script>
+    let currentVideoData = null;
+    let pollInterval = null;
+    let backingFormat = 'm4a';
+    let lastReadyJob = null;
+
+    const IS_LOCAL_HOST = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+    const RENDER_FALLBACK_URL = 'https://omnivision-converter.onrender.com';
+    let engineBase = IS_LOCAL_HOST ? '' : RENDER_FALLBACK_URL;
+    let engineMode = IS_LOCAL_HOST ? 'studio' : 'render';
+
+    let libraryData = null;
+    let currentView = 'studio';
+    let libraryLayout = 'grid';
+    let selectedArtistFolder = null;
+    let selectedSongFolder = null;
+
+    let activePlayingRelPath = null;
+    let currentRate = 1;
+    let isLooping = false;
+
+    const TRACK_TYPE_META = {
+      guitar_backing: {
+        icon: 'music_off',
+        badge: 'Sin Guitarra',
+        bgVar: 'var(--md-sys-color-primary-container)',
+        fgVar: 'var(--md-sys-color-on-primary-container)',
+      },
+      instrumental_no_guitar: {
+        icon: 'mic_off',
+        badge: 'Sin Guitarra ni Voz',
+        bgVar: 'var(--md-sys-color-teal-container)',
+        fgVar: 'var(--md-sys-color-on-teal-container)',
+      },
+      solo_guitar: {
+        icon: 'headphones',
+        badge: 'Solo Guitarra',
+        bgVar: 'var(--md-sys-color-tertiary-container)',
+        fgVar: 'var(--md-sys-color-on-tertiary-container)',
+      },
+      original: {
+        icon: 'album',
+        badge: 'Original',
+        bgVar: 'var(--md-sys-color-secondary-container)',
+        fgVar: 'var(--md-sys-color-on-secondary-container)',
+      },
+      video: {
+        icon: 'movie',
+        badge: 'Video MP4',
+        bgVar: 'var(--md-sys-color-error-container)',
+        fgVar: 'var(--md-sys-color-on-error-container)',
+      },
+    };
+
+    function engineUrl(path) {
+      if (!path) return '';
+      if (/^https?:\/\//i.test(path)) return path;
+      return (engineBase || '') + path;
+    }
+
+    function normalizeBaseUrl(raw) {
+      const s = (raw || '').trim();
+      if (!s) return '';
+      const withProto = /^https?:\/\//i.test(s) ? s : `https://${s}`;
+      return withProto.replace(/\/+$/, '');
+    }
+
+    function encodePath(relPath) {
+      return relPath.split('/').map(p => encodeURIComponent(p)).join('/');
+    }
+
+    function formatMB(bytes) {
+      if (!bytes) return '0 MB';
+      return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+    }
+
+    function initTheme() {
+      applyTheme(localStorage.getItem('omnivision_theme') || 'light');
+    }
+
+    function applyTheme(theme) {
+      const iconName = theme === 'dark' ? 'light_mode' : 'dark_mode';
+      document.documentElement.classList.toggle('dark', theme === 'dark');
+      const dIcon = document.getElementById('themeIcon');
+      const mIcon = document.getElementById('themeIconMobile');
+      if (dIcon) dIcon.textContent = iconName;
+      if (mIcon) mIcon.textContent = iconName;
+      localStorage.setItem('omnivision_theme', theme);
+    }
+
+    function toggleTheme() {
+      applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+    }
+
+    function switchView(view) {
+      currentView = view;
+      const isLibrary = view === 'library';
+      document.getElementById('studioView').classList.toggle('hidden', isLibrary);
+      ['railStudioBtn', 'mobStudioBtn'].forEach(id => document.getElementById(id)?.classList.toggle('active', !isLibrary));
+      ['railLibraryBtn', 'mobLibraryBtn'].forEach(id => document.getElementById(id)?.classList.toggle('active', isLibrary));
+      if (isLibrary) loadLibrary();
+    }
+
+    function setLibraryLayout(mode) {
+      libraryLayout = mode;
+      document.getElementById('gridModeBtn').classList.toggle('active', mode === 'grid');
+      document.getElementById('listModeBtn').classList.toggle('active', mode === 'list');
+      renderLibraryView();
+    }
+
+    function setBackingFormat(fmt) {
+      backingFormat = fmt;
+      document.getElementById('fmtM4aBtn').classList.toggle('active', fmt === 'm4a');
+      document.getElementById('fmtWavBtn').classList.toggle('active', fmt === 'wav');
+      document.getElementById('fmtM4aCheck').classList.toggle('hidden', fmt !== 'm4a');
+      document.getElementById('fmtWavCheck').classList.toggle('hidden', fmt !== 'wav');
+    }
+
+    function showError(msg) {
+      document.getElementById('errorMessage').textContent = msg;
+      document.getElementById('errorAlert').classList.remove('hidden');
+    }
+
+    function hideError() {
+      document.getElementById('errorAlert').classList.add('hidden');
+    }
+
+    function updateDestPreview() {
+      const a = document.getElementById('tagArtist').value.trim() || 'Artista';
+      const t = document.getElementById('tagTitle').value.trim() || 'Canción';
+      document.getElementById('destFolderText').textContent = `Biblioteca / ${a} / ${t}`;
+    }
+
+    function updateLyricsReadyState() {
+      const hasText = document.getElementById('lyricsTextarea').value.trim().length > 0;
+      document.getElementById('lyricsReadyRow').classList.toggle('hidden', !hasText);
+      const badge = document.getElementById('lyricsBadge');
+      badge.classList.toggle('hidden', !hasText);
+      badge.classList.toggle('inline-flex', hasText);
+    }
+
+    function loadSample(url) {
+      document.getElementById('urlInput').value = url;
+      fetchVideoInfo();
+    }
+
+    function toggleEngineDialog() {
+      const dlg = document.getElementById('engineDialog');
+      const input = document.getElementById('engineUrlInput');
+      if (dlg.classList.contains('hidden')) {
+        input.value = localStorage.getItem('omnivision_engine_url') || '';
+        document.getElementById('engineDialogStatus').textContent =
+          engineMode === 'studio'
+            ? `Conectado a OmniVision Studio (${engineBase || 'Motor Local'})`
+            : `Modo Web · Descargas originales vía ${engineBase}`;
+      }
+      dlg.classList.toggle('hidden');
+    }
+
+    async function saveEngineUrl() {
+      const cleaned = normalizeBaseUrl(document.getElementById('engineUrlInput').value);
+      if (cleaned) localStorage.setItem('omnivision_engine_url', cleaned);
+      else localStorage.removeItem('omnivision_engine_url');
+      document.getElementById('engineDialog').classList.add('hidden');
+      await detectEngine();
+      await loadLibrary();
+    }
+
+    async function resetEngineAuto() {
+      localStorage.removeItem('omnivision_engine_url');
+      document.getElementById('engineUrlInput').value = '';
+      document.getElementById('engineDialog').classList.add('hidden');
+      await detectEngine();
+      await loadLibrary();
+    }
+
+    async function probeStudioHealth(base) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 1800);
+      try {
+        const resp = await fetch(`${base}/api/health`, { signal: ctrl.signal });
+        if (!resp.ok) return null;
+        const data = await resp.json();
+        if (data && data.service === 'omnivision-studio') return data;
+      } catch (_) {
+      } finally {
+        clearTimeout(timer);
+      }
+      return null;
+    }
+
+    async function detectEngine() {
+      const pill = document.getElementById('gpuStatusPill');
+      if (IS_LOCAL_HOST) {
+        engineBase = '';
+        engineMode = 'studio';
+        const data = await probeStudioHealth('');
+        if (pill) {
+          const label = data?.device === 'mps' ? 'GPU Local (MPS)' : 'Motor Local';
+          pill.style.backgroundColor = 'var(--md-sys-color-teal-container)';
+          pill.style.color = 'var(--md-sys-color-on-teal-container)';
+          pill.innerHTML = `<span class="msr msr-sm msr-fill">memory</span><span>${label}</span>`;
+        }
+        return;
+      }
+
+      const custom = normalizeBaseUrl(localStorage.getItem('omnivision_engine_url') || '');
+      const candidates = custom ? [custom] : ['http://localhost:8000', 'http://127.0.0.1:8000'];
+
+      for (const base of candidates) {
+        const data = await probeStudioHealth(base);
+        if (data) {
+          engineBase = base;
+          engineMode = 'studio';
+          if (pill) {
+            const label = data.device === 'mps' ? 'Studio Local Conectado' : 'Motor Conectado';
+            pill.style.backgroundColor = 'var(--md-sys-color-teal-container)';
+            pill.style.color = 'var(--md-sys-color-on-teal-container)';
+            pill.innerHTML = `<span class="msr msr-sm msr-fill">memory</span><span>${label}</span>`;
+          }
+          return;
+        }
+      }
+
+      engineBase = custom || RENDER_FALLBACK_URL;
+      engineMode = 'render';
+      if (pill) {
+        pill.style.backgroundColor = 'var(--md-sys-color-tertiary-container)';
+        pill.style.color = 'var(--md-sys-color-on-tertiary-container)';
+        pill.innerHTML = `<span class="msr msr-sm">cloud</span><span>Modo Web · Conectar</span>`;
+      }
+    }
+
+    async function fetchVideoInfo() {
+      hideError();
+      const url = document.getElementById('urlInput').value.trim();
+      if (!url) {
+        showError('Pega un enlace válido de YouTube.');
+        return;
+      }
+
+      const fetchBtn = document.getElementById('fetchBtn');
+      fetchBtn.disabled = true;
+      fetchBtn.innerHTML = `<span class="msr msr-sm m3-spin">progress_activity</span><span>Cargando...</span>`;
+
+      try {
+        const resp = await fetch('/api/info', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url })
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) throw new Error(data.detail || 'No se pudo obtener la información del video.');
+
+        currentVideoData = data;
+        document.getElementById('emptyState').classList.add('hidden');
+        document.getElementById('videoContainer').classList.remove('hidden');
+        renderVideoData(data);
+        fetchLyrics(data.clean_title, data.clean_artist);
+      } catch (err) {
+        showError(err.message);
+      } finally {
+        fetchBtn.disabled = false;
+        fetchBtn.innerHTML = `<span class="msr msr-sm">bolt</span><span>Cargar canción</span>`;
+      }
+    }
+
+    function renderVideoData(data) {
+      document.getElementById('videoTitle').textContent = data.title;
+      document.getElementById('videoAuthor').textContent = data.author;
+      document.getElementById('videoThumb').src = data.thumbnail;
+      document.getElementById('videoDuration').textContent = data.duration;
+      document.getElementById('videoDurationText').textContent = data.duration;
+      document.getElementById('videoViews').textContent = `${data.view_count} vistas`;
+      document.getElementById('tagTitle').value = data.clean_title;
+      document.getElementById('tagArtist').value = data.clean_artist;
+      document.getElementById('stemCacheBadge').classList.toggle('hidden', !data.has_cached_stems);
+      updateDestPreview();
+
+      const avatar = document.getElementById('previewArtistAvatar');
+      if (data.artist_photo_url) {
+        avatar.src = data.artist_photo_url;
+        avatar.classList.remove('hidden');
+      } else {
+        avatar.classList.add('hidden');
+      }
+
+      const badges = document.getElementById('resolutionBadges');
+      badges.innerHTML = '';
+      (data.resolutions || []).forEach(res => {
+        const span = document.createElement('span');
+        span.className = 'px-2 py-0.5 rounded-full bg-black/75 text-[10px] font-mono font-bold text-white';
+        span.textContent = res;
+        badges.appendChild(span);
+      });
+
+      document.getElementById('conversionStatusBox').classList.add('hidden');
+    }
+
+    async function fetchLyrics(title, artist) {
+      const overlay = document.getElementById('lyricsLoadingOverlay');
+      const textarea = document.getElementById('lyricsTextarea');
+      const indicator = document.getElementById('lyricsFoundIndicator');
+
+      overlay.classList.remove('hidden');
+      indicator.textContent = 'Buscando...';
+      indicator.style.backgroundColor = 'var(--md-sys-color-tertiary-container)';
+      indicator.style.color = 'var(--md-sys-color-on-tertiary-container)';
+
+      try {
+        const resp = await fetch('/api/lyrics', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ title, artist })
+        });
+        const data = await resp.json();
+        if (data.status === 'success' && data.lyrics) {
+          textarea.value = data.lyrics;
+          indicator.textContent = 'Letra encontrada ✓';
+          indicator.style.backgroundColor = 'var(--md-sys-color-teal-container)';
+          indicator.style.color = 'var(--md-sys-color-on-teal-container)';
+        } else {
+          textarea.value = '';
+          indicator.textContent = 'No encontrada';
+          indicator.style.backgroundColor = 'var(--md-sys-color-surface-container-highest)';
+          indicator.style.color = 'var(--md-sys-color-on-surface-variant)';
+        }
+      } catch (_) {
+        indicator.textContent = 'Error al buscar';
+      } finally {
+        overlay.classList.add('hidden');
+        updateLyricsReadyState();
+      }
+    }
+
+    function refreshLyrics() {
+      const title = document.getElementById('tagTitle').value.trim();
+      const artist = document.getElementById('tagArtist').value.trim();
+      if (title) fetchLyrics(title, artist);
+    }
+
+    function startBackingTrack(mode) {
+      startConversion(backingFormat, mode);
+    }
+
+    async function startConversion(formatType, mode) {
+      hideError();
+      const url = document.getElementById('urlInput').value.trim();
+      if (!url) {
+        showError('Primero carga un enlace de YouTube.');
+        return;
+      }
+
+      if (mode !== 'original' && engineMode !== 'studio') {
+        showError('Los Backing Tracks con Demucs 6-Stem corren en tu motor local. Abre "Iniciar OmniVision.command" y pulsa "Modo Web · Conectar" arriba para enlazarlo.');
+        toggleEngineDialog();
+        return;
+      }
+
+      const lyrics = document.getElementById('lyricsTextarea').value.trim();
+      const customTitle = document.getElementById('tagTitle').value.trim();
+      const customArtist = document.getElementById('tagArtist').value.trim();
+
+      const statusBox = document.getElementById('conversionStatusBox');
+      const statusText = document.getElementById('conversionStatusText');
+      const progressBar = document.getElementById('conversionProgressBar');
+      const percentText = document.getElementById('conversionPercent');
+      const readyContainer = document.getElementById('downloadReadyBtnContainer');
+
+      statusBox.classList.remove('hidden');
+      readyContainer.classList.add('hidden');
+      progressBar.style.width = '8%';
+      progressBar.style.backgroundColor = 'var(--md-sys-color-primary)';
+      percentText.textContent = '8%';
+      statusText.textContent = engineMode === 'studio'
+        ? 'Iniciando proceso en tu equipo...'
+        : 'Conectando con el servidor de conversión...';
+      statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      try {
+        const resp = await fetch(engineUrl('/api/convert'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            url,
+            format_type: formatType,
+            mode,
+            custom_lyrics: lyrics || null,
+            custom_title: customTitle || null,
+            custom_artist: customArtist || null
+          })
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) throw new Error(data.detail || 'No se pudo iniciar la tarea.');
+        pollJobStatus(data.job_id, formatType, mode);
+      } catch (err) {
+        showError(err instanceof TypeError
+          ? 'No se pudo conectar con el motor de conversión. Revisa la conexión en el botón superior.'
+          : err.message);
+        statusBox.classList.add('hidden');
+      }
+    }
+
+    function pollJobStatus(jobId, formatType, mode) {
+      if (pollInterval) clearInterval(pollInterval);
+
+      const statusText = document.getElementById('conversionStatusText');
+      const progressBar = document.getElementById('conversionProgressBar');
+      const percentText = document.getElementById('conversionPercent');
+      const readyContainer = document.getElementById('downloadReadyBtnContainer');
+      const downloadLink = document.getElementById('downloadFileLink');
+      const readyFileName = document.getElementById('readyFileName');
+      const readyFolderInfo = document.getElementById('readyFolderInfo');
+      const readyCoverThumb = document.getElementById('readyCoverThumb');
+      let fallbackPct = 20;
+
+      pollInterval = setInterval(async () => {
+        try {
+          const resp = await fetch(engineUrl(`/api/status/${jobId}`));
+          if (!resp.ok) return;
+          const job = await resp.json();
+
+          if (job.status === 'processing') fallbackPct = Math.min(fallbackPct + 12, 88);
+          const pct = job.status === 'completed' ? 100 : Math.max(8, Math.min(99, job.progress || fallbackPct));
+          progressBar.style.width = `${pct}%`;
+          percentText.textContent = `${pct}%`;
+          statusText.textContent = job.stage || (job.status === 'completed' ? '¡Archivo listo!' : 'Procesando audio...');
+
+          const downloadRel = job.rel_path || job.file;
+          if (job.status === 'completed' && downloadRel) {
+            clearInterval(pollInterval);
+            const resolvedCover = job.cover_url ? engineUrl(job.cover_url) : null;
+            lastReadyJob = { ...job, rel_path: downloadRel, cover_url: resolvedCover, formatType };
+            const encoded = encodePath(downloadRel);
+            downloadLink.href = engineUrl(`/api/download/${encoded}`);
+            downloadLink.download = job.file || downloadRel;
+            const sizePart = job.size_bytes ? ` (${formatMB(job.size_bytes)})` : '';
+            readyFileName.textContent = `${job.file || downloadRel}${sizePart}`;
+            readyFolderInfo.textContent = job.artist_folder
+              ? `Biblioteca / ${job.artist_folder} / ${job.song_folder}`
+              : 'Descarga directa desde servidor web';
+
+            if (resolvedCover) {
+              readyCoverThumb.src = `${resolvedCover}?t=${Date.now()}`;
+              readyCoverThumb.classList.remove('hidden');
+            } else {
+              readyCoverThumb.classList.add('hidden');
+            }
+
+            document.getElementById('playReadyBtn').classList.toggle('hidden', formatType === 'mp4');
+            if (mode !== 'original' && engineMode === 'studio') {
+              document.getElementById('stemCacheBadge').classList.remove('hidden');
+            }
+            readyContainer.classList.remove('hidden');
+            if (engineMode === 'studio') loadLibrary();
+          } else if (job.status === 'failed') {
+            clearInterval(pollInterval);
+            progressBar.style.backgroundColor = 'var(--md-sys-color-error)';
+            statusText.textContent = `Error: ${job.error || 'Falló el proceso'}`;
+          }
+        } catch (err) {
+          console.error(err);
+        }
+      }, 950);
+    }
+
+    function playCurrentReadyFile() {
+      if (!lastReadyJob) return;
+      playTrack({
+        name: lastReadyJob.file,
+        rel_path: lastReadyJob.rel_path,
+        ext: lastReadyJob.formatType || 'm4a',
+        cover_url: lastReadyJob.cover_url,
+        artist: lastReadyJob.artist_folder,
+        song_title: lastReadyJob.song_folder,
+      });
+    }
+
+    function openReadyInLibrary() {
+      if (!lastReadyJob) return;
+      selectedArtistFolder = lastReadyJob.artist_folder;
+      selectedSongFolder = lastReadyJob.song_folder;
+      switchView('library');
+    }
+
+    async function revealCurrentFile() {
+      if (!lastReadyJob || !lastReadyJob.rel_path) return;
+      await revealPath(lastReadyJob.rel_path);
+    }
+
+    /* ==================== MI BIBLIOTECA (GESTOR DE CARPETAS) ==================== */
+
+    async function loadLibrary() {
+      if (engineMode !== 'studio') {
+        libraryData = null;
+        document.getElementById('libraryCountBadge').textContent = '0';
+        const mobBadge = document.getElementById('libraryCountBadgeMobile');
+        if (mobBadge) mobBadge.textContent = '0';
+        document.getElementById('libraryStatsPill').textContent = 'Conecta tu motor local';
+        renderLibraryView();
+        return;
+      }
+
+      try {
+        const resp = await fetch(engineUrl('/api/library'));
+        if (!resp.ok) return;
+        const raw = await resp.json();
+        (raw.artists || []).forEach(a => {
+          if (a.photo_url) a.photo_url = engineUrl(a.photo_url);
+          a.cover_previews = (a.cover_previews || []).map(u => engineUrl(u));
+          (a.songs || []).forEach(s => {
+            if (s.cover_url) s.cover_url = engineUrl(s.cover_url);
+            (s.tracks || []).forEach(t => {
+              if (t.cover_url) t.cover_url = engineUrl(t.cover_url);
+            });
+          });
+        });
+        libraryData = raw;
+
+        const stats = libraryData.stats || { artists: 0, songs: 0, tracks: 0, total_bytes: 0 };
+        document.getElementById('libraryCountBadge').textContent = stats.tracks;
+        const mobBadge = document.getElementById('libraryCountBadgeMobile');
+        if (mobBadge) mobBadge.textContent = stats.tracks;
+        document.getElementById('libraryStatsPill').textContent =
+          `${stats.artists} ${stats.artists === 1 ? 'artista' : 'artistas'} · ${stats.songs} ${stats.songs === 1 ? 'canción' : 'canciones'} · ${stats.tracks} pistas · ${formatMB(stats.total_bytes)}`;
+
+        if (selectedArtistFolder) {
+          const a = (libraryData.artists || []).find(x => x.folder === selectedArtistFolder);
+          if (!a) {
+            selectedArtistFolder = null;
+            selectedSongFolder = null;
+          } else if (selectedSongFolder && !(a.songs || []).find(s => s.folder === selectedSongFolder)) {
+            selectedSongFolder = null;
+          }
+        }
+        renderLibraryView();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function navigateLibrary(artistFolder = null, songFolder = null) {
+      selectedArtistFolder = artistFolder;
+      selectedSongFolder = songFolder;
+      document.getElementById('librarySearchInput').value = '';
+      renderLibraryView();
+    }
+
+    function renderBreadcrumbs() {
+      const nav = document.getElementById('libraryBreadcrumbs');
+      nav.innerHTML = '';
+
+      const addCrumb = (label, icon, onClick, isCurrent) => {
+        const btn = document.createElement('button');
+        btn.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-lg transition-colors';
+        btn.style.color = isCurrent ? 'var(--md-sys-color-on-surface)' : 'var(--md-sys-color-on-surface-variant)';
+        btn.style.fontWeight = isCurrent ? '700' : '500';
+        btn.innerHTML = `<span class="msr msr-sm ${isCurrent ? 'msr-fill' : ''}" style="color: ${isCurrent ? 'var(--md-sys-color-primary)' : 'inherit'};">${icon}</span><span></span>`;
+        btn.querySelector('span:last-child').textContent = label;
+        if (!isCurrent && onClick) {
+          btn.onclick = onClick;
+          btn.onmouseenter = () => btn.style.backgroundColor = 'color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent)';
+          btn.onmouseleave = () => btn.style.backgroundColor = 'transparent';
+        }
+        nav.appendChild(btn);
+      };
+
+      const addSep = () => {
+        const sep = document.createElement('span');
+        sep.className = 'msr msr-sm opacity-50';
+        sep.textContent = 'chevron_right';
+        nav.appendChild(sep);
+      };
+
+      const artistObj = selectedArtistFolder
+        ? (libraryData?.artists || []).find(a => a.folder === selectedArtistFolder)
+        : null;
+      const songObj = artistObj && selectedSongFolder
+        ? (artistObj.songs || []).find(s => s.folder === selectedSongFolder)
+        : null;
+
+      addCrumb('Biblioteca', 'home', () => navigateLibrary(null, null), !artistObj);
+      if (artistObj) {
+        addSep();
+        addCrumb(artistObj.name, 'folder', () => navigateLibrary(artistObj.folder, null), !songObj);
+      }
+      if (songObj) {
+        addSep();
+        addCrumb(songObj.title, 'album', null, true);
+      }
+    }
+
+    function renderLibraryView() {
+      renderBreadcrumbs();
+      const container = document.getElementById('libraryContent');
+      container.innerHTML = '';
+
+      if (engineMode !== 'studio') {
+        container.innerHTML = `
+          <div class="py-12 text-center space-y-3 max-w-md mx-auto">
+            <div class="w-14 h-14 mx-auto rounded-2xl flex items-center justify-center" style="background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);">
+              <span class="msr msr-xl msr-fill">computer</span>
+            </div>
+            <p class="font-display text-base font-bold">Conecta tu motor local para ver Mi Biblioteca</p>
+            <p class="text-xs leading-relaxed" style="color: var(--md-sys-color-on-surface-variant);">
+              Tus carpetas de artistas, carátulas HD y pistas separadas con Demucs viven en tu equipo. Abre <strong>Iniciar OmniVision.command</strong> y pulsa Detectar para explorarlas y reproducirlas desde la web.
+            </p>
+            <div class="flex items-center justify-center gap-2 pt-1">
+              <button onclick="resetEngineAuto()" class="m3-btn-filled h-9 px-4 text-xs inline-flex items-center gap-1.5">
+                <span class="msr msr-sm">refresh</span><span>Detectar local</span>
+              </button>
+              <button onclick="toggleEngineDialog()" class="m3-btn-outlined h-9 px-4 text-xs inline-flex items-center gap-1.5">
+                <span class="msr msr-sm">dns</span><span>Configurar URL</span>
+              </button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      if (!libraryData || !libraryData.artists || libraryData.artists.length === 0) {
+        container.innerHTML = `
+          <div class="py-14 text-center space-y-2">
+            <div class="w-14 h-14 mx-auto rounded-2xl flex items-center justify-center" style="background-color: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container);">
+              <span class="msr msr-xl msr-fill">create_new_folder</span>
+            </div>
+            <p class="font-display text-base font-bold">Tu Biblioteca todavía está vacía</p>
+            <p class="text-xs" style="color: var(--md-sys-color-on-surface-variant);">Carga una canción arriba para que se ordene automáticamente en carpetas por Artista y Canción.</p>
+          </div>`;
+        return;
+      }
+
+      const query = (document.getElementById('librarySearchInput').value || '').trim().toLowerCase();
+      if (query) {
+        renderSearchResults(container, query);
+        return;
+      }
+
+      const artistObj = selectedArtistFolder
+        ? libraryData.artists.find(a => a.folder === selectedArtistFolder)
+        : null;
+      const songObj = artistObj && selectedSongFolder
+        ? artistObj.songs.find(s => s.folder === selectedSongFolder)
+        : null;
+
+      if (songObj) renderSongDetail(container, artistObj, songObj);
+      else if (artistObj) renderArtistDetail(container, artistObj);
+      else renderArtistsRoot(container, libraryData.artists);
+    }
+
+    function renderArtistsRoot(container, artists) {
+      if (libraryLayout === 'list') {
+        const list = document.createElement('div');
+        list.className = 'space-y-2.5';
+        artists.forEach(artist => {
+          const row = document.createElement('div');
+          row.className = 'm3-card m3-card-interactive p-3.5 flex items-center justify-between gap-3 cursor-pointer';
+          row.style.borderRadius = '20px';
+          row.onclick = () => navigateLibrary(artist.folder, null);
+
+          const left = document.createElement('div');
+          left.className = 'flex items-center gap-3.5 min-w-0';
+          left.appendChild(createAvatarBox(artist.photo_url, 'w-12 h-12 rounded-2xl', 'folder'));
+          const meta = document.createElement('div');
+          meta.className = 'min-w-0';
+          meta.innerHTML = `<div class="font-display text-sm font-bold truncate"></div><div class="text-xs" style="color: var(--md-sys-color-on-surface-variant);"></div>`;
+          meta.children[0].textContent = artist.name;
+          meta.children[1].textContent = `${artist.song_count} ${artist.song_count === 1 ? 'canción' : 'canciones'} · ${artist.track_count} pistas · ${formatMB(artist.total_bytes)}`;
+          left.appendChild(meta);
+
+          const right = document.createElement('div');
+          right.className = 'flex items-center gap-1 shrink-0';
+          right.appendChild(createM3IconBtn('auto_awesome', 'Actualizar foto y carátulas', (e) => {
+            e.stopPropagation();
+            refreshFolderArtwork(artist.folder, null, e.currentTarget);
+          }));
+          right.appendChild(createM3IconBtn('folder_open', 'Abrir carpeta', (e) => {
+            e.stopPropagation();
+            revealPath(artist.folder);
+          }));
+
+          row.appendChild(left);
+          row.appendChild(right);
+          list.appendChild(row);
+        });
+        container.appendChild(list);
+        return;
+      }
+
+      const grid = document.createElement('div');
+      grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5';
+
+      artists.forEach(artist => {
+        const card = document.createElement('div');
+        card.className = 'm3-card m3-card-interactive p-3.5 cursor-pointer group flex flex-col gap-3';
+        card.onclick = () => navigateLibrary(artist.folder, null);
+
+        const media = document.createElement('div');
+        media.className = 'relative h-44 rounded-[20px] overflow-hidden';
+        media.style.backgroundColor = 'var(--md-sys-color-surface-container-highest)';
+
+        if (artist.photo_url) {
+          const img = document.createElement('img');
+          img.src = artist.photo_url;
+          img.alt = artist.name;
+          img.className = 'w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105';
+          media.appendChild(img);
+        } else {
+          media.innerHTML = `<div class="w-full h-full flex items-center justify-center" style="color: var(--md-sys-color-on-surface-variant);"><span class="msr msr-fill" style="font-size:48px;">folder</span></div>`;
+        }
+
+        const scrim = document.createElement('div');
+        scrim.className = 'absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent';
+        media.appendChild(scrim);
+
+        const folderChip = document.createElement('span');
+        folderChip.className = 'absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold';
+        folderChip.style.backgroundColor = 'var(--md-sys-color-tertiary-container)';
+        folderChip.style.color = 'var(--md-sys-color-on-tertiary-container)';
+        folderChip.innerHTML = `<span class="msr msr-sm msr-fill">folder</span><span>${artist.song_count} ${artist.song_count === 1 ? 'canción' : 'canciones'}</span>`;
+        media.appendChild(folderChip);
+
+        const topBtns = document.createElement('div');
+        topBtns.className = 'absolute top-2.5 right-2.5 flex items-center gap-1.5';
+        const artBtn = document.createElement('button');
+        artBtn.className = 'w-8 h-8 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center backdrop-blur-sm transition-colors';
+        artBtn.title = 'Actualizar foto de artista y carátulas';
+        artBtn.innerHTML = '<span class="msr msr-sm">auto_awesome</span>';
+        artBtn.onclick = (e) => { e.stopPropagation(); refreshFolderArtwork(artist.folder, null, artBtn); };
+
+        const finderBtn = document.createElement('button');
+        finderBtn.className = 'w-8 h-8 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center backdrop-blur-sm transition-colors';
+        finderBtn.title = 'Abrir carpeta';
+        finderBtn.innerHTML = '<span class="msr msr-sm">folder_open</span>';
+        finderBtn.onclick = (e) => { e.stopPropagation(); revealPath(artist.folder); };
+
+        topBtns.appendChild(artBtn);
+        topBtns.appendChild(finderBtn);
+        media.appendChild(topBtns);
+
+        const overlayText = document.createElement('div');
+        overlayText.className = 'absolute bottom-3 inset-x-3.5';
+        const h4 = document.createElement('h4');
+        h4.className = 'font-display text-lg font-bold text-white truncate';
+        h4.textContent = artist.name;
+        const sub = document.createElement('div');
+        sub.className = 'text-xs text-white/85';
+        sub.textContent = `${artist.track_count} pistas · ${formatMB(artist.total_bytes)}`;
+        overlayText.appendChild(h4);
+        overlayText.appendChild(sub);
+        media.appendChild(overlayText);
+
+        card.appendChild(media);
+
+        const footer = document.createElement('div');
+        footer.className = 'flex items-center justify-between px-1';
+        const stack = document.createElement('div');
+        stack.className = 'flex items-center -space-x-1.5';
+        (artist.cover_previews || []).slice(0, 4).forEach(url => {
+          const thumb = document.createElement('img');
+          thumb.src = url;
+          thumb.className = 'w-7 h-7 rounded-lg object-cover ring-2';
+          thumb.style.setProperty('--tw-ring-color', 'var(--md-sys-color-surface-container-low)');
+          stack.appendChild(thumb);
+        });
+
+        const openLabel = document.createElement('span');
+        openLabel.className = 'inline-flex items-center gap-1 text-xs font-semibold';
+        openLabel.style.color = 'var(--md-sys-color-primary)';
+        openLabel.innerHTML = '<span>Abrir carpeta</span><span class="msr msr-sm">chevron_right</span>';
+
+        footer.appendChild(stack);
+        footer.appendChild(openLabel);
+        card.appendChild(footer);
+
+        grid.appendChild(card);
+      });
+
+      container.appendChild(grid);
+    }
+
+    function renderArtistDetail(container, artist) {
+      const banner = document.createElement('div');
+      banner.className = 'mb-5 p-4 md:p-5 rounded-[24px] flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+      banner.style.backgroundColor = 'var(--md-sys-color-surface-container-high)';
+
+      const left = document.createElement('div');
+      left.className = 'flex items-center gap-4 min-w-0';
+      left.appendChild(createAvatarBox(artist.photo_url, 'w-16 h-16 rounded-2xl', 'person'));
+      const info = document.createElement('div');
+      info.className = 'min-w-0';
+      info.innerHTML = `
+        <div class="text-[11px] font-bold uppercase tracking-wider flex items-center gap-1" style="color: var(--md-sys-color-tertiary);">
+          <span class="msr msr-sm msr-fill">folder</span> Carpeta de Artista
+        </div>
+        <h4 class="font-display text-xl font-bold truncate"></h4>
+        <p class="text-xs" style="color: var(--md-sys-color-on-surface-variant);"></p>`;
+      info.querySelector('h4').textContent = artist.name;
+      info.querySelector('p').textContent = `${artist.song_count} ${artist.song_count === 1 ? 'canción' : 'canciones'} · ${artist.track_count} pistas · ${formatMB(artist.total_bytes)}`;
+      left.appendChild(info);
+
+      const right = document.createElement('div');
+      right.className = 'flex items-center gap-2 shrink-0 flex-wrap';
+
+      const backBtn = document.createElement('button');
+      backBtn.className = 'm3-btn-outlined h-9 px-3.5 text-xs inline-flex items-center gap-1.5';
+      backBtn.innerHTML = '<span class="msr msr-sm">arrow_back</span><span>Volver</span>';
+      backBtn.onclick = () => navigateLibrary(null, null);
+
+      const artBtn = document.createElement('button');
+      artBtn.className = 'm3-btn-primary-tonal h-9 px-4 text-xs inline-flex items-center gap-1.5';
+      artBtn.innerHTML = '<span class="msr msr-sm">auto_awesome</span><span>Actualizar arte</span>';
+      artBtn.onclick = () => refreshFolderArtwork(artist.folder, null, artBtn);
+
+      const finderBtn = document.createElement('button');
+      finderBtn.className = 'm3-btn-outlined h-9 px-3.5 text-xs inline-flex items-center gap-1.5';
+      finderBtn.innerHTML = '<span class="msr msr-sm">folder_open</span><span>Carpeta</span>';
+      finderBtn.onclick = () => revealPath(artist.folder);
+
+      right.appendChild(backBtn);
+      right.appendChild(artBtn);
+      right.appendChild(finderBtn);
+
+      banner.appendChild(left);
+      banner.appendChild(right);
+      container.appendChild(banner);
+
+      const grid = document.createElement('div');
+      grid.className = libraryLayout === 'list'
+        ? 'space-y-2.5'
+        : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5';
+
+      artist.songs.forEach(song => {
+        const firstAudio = song.tracks.find(t => t.track_type === 'guitar_backing' && t.is_audio) || song.tracks.find(t => t.is_audio);
+
+        if (libraryLayout === 'list') {
+          const row = document.createElement('div');
+          row.className = 'm3-card m3-card-interactive p-3.5 flex items-center justify-between gap-3 cursor-pointer';
+          row.style.borderRadius = '20px';
+          row.onclick = () => navigateLibrary(artist.folder, song.folder);
+
+          const l = document.createElement('div');
+          l.className = 'flex items-center gap-3.5 min-w-0';
+          l.appendChild(createAvatarBox(song.cover_url || artist.photo_url, 'w-12 h-12 rounded-2xl', 'album'));
+          const meta = document.createElement('div');
+          meta.className = 'min-w-0';
+          meta.innerHTML = `<div class="font-display text-sm font-bold truncate"></div><div class="text-xs" style="color: var(--md-sys-color-on-surface-variant);"></div>`;
+          meta.children[0].textContent = song.title;
+          meta.children[1].textContent = `${song.track_count} pistas · ${formatMB(song.total_bytes)}`;
+          l.appendChild(meta);
+
+          const r = document.createElement('div');
+          r.className = 'flex items-center gap-1 shrink-0';
+          if (firstAudio) {
+            r.appendChild(createM3IconBtn('play_arrow', 'Reproducir pista', (e) => { e.stopPropagation(); playTrack(firstAudio); }));
+          }
+          r.appendChild(createM3IconBtn('folder_open', 'Abrir carpeta', (e) => { e.stopPropagation(); revealPath(song.rel_dir); }));
+          row.appendChild(l);
+          row.appendChild(r);
+          grid.appendChild(row);
+          return;
+        }
+
+        const card = document.createElement('div');
+        card.className = 'm3-card m3-card-interactive p-3.5 cursor-pointer group flex flex-col gap-3';
+        card.onclick = () => navigateLibrary(artist.folder, song.folder);
+
+        const coverWrap = document.createElement('div');
+        coverWrap.className = 'relative aspect-square rounded-[20px] overflow-hidden';
+        coverWrap.style.backgroundColor = 'var(--md-sys-color-surface-container-highest)';
+        const coverSrc = song.cover_url || artist.photo_url;
+        if (coverSrc) {
+          const img = document.createElement('img');
+          img.src = coverSrc;
+          img.alt = song.title;
+          img.className = 'w-full h-full object-cover transition-transform duration-500 group-hover:scale-105';
+          coverWrap.appendChild(img);
+        } else {
+          coverWrap.innerHTML = '<div class="w-full h-full flex items-center justify-center"><span class="msr msr-fill" style="font-size:48px;">album</span></div>';
+        }
+
+        const countPill = document.createElement('span');
+        countPill.className = 'absolute top-2.5 left-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-sm text-white text-[11px] font-semibold';
+        countPill.innerHTML = `<span class="msr msr-sm">album</span><span>${song.track_count} ${song.track_count === 1 ? 'pista' : 'pistas'}</span>`;
+        coverWrap.appendChild(countPill);
+
+        if (firstAudio) {
+          const fab = document.createElement('button');
+          fab.className = 'm3-fab absolute bottom-3 right-3';
+          fab.title = `Reproducir ${firstAudio.track_label}`;
+          fab.innerHTML = '<span class="msr msr-fill msr-lg">play_arrow</span>';
+          fab.onclick = (e) => { e.stopPropagation(); playTrack(firstAudio); };
+          coverWrap.appendChild(fab);
+        }
+
+        card.appendChild(coverWrap);
+
+        const body = document.createElement('div');
+        body.className = 'px-1 space-y-2';
+        const titleEl = document.createElement('h5');
+        titleEl.className = 'font-display text-base font-bold truncate';
+        titleEl.textContent = song.title;
+        body.appendChild(titleEl);
+
+        const chips = document.createElement('div');
+        chips.className = 'flex items-center gap-1.5 flex-wrap';
+        (song.modes || []).forEach(m => {
+          const info = TRACK_TYPE_META[m] || TRACK_TYPE_META.original;
+          const chip = document.createElement('span');
+          chip.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-semibold';
+          chip.style.backgroundColor = info.bgVar;
+          chip.style.color = info.fgVar;
+          chip.innerHTML = `<span class="msr msr-fill" style="font-size:14px;">${info.icon}</span><span>${info.badge}</span>`;
+          chips.appendChild(chip);
+        });
+        body.appendChild(chips);
+
+        card.appendChild(body);
+        grid.appendChild(card);
+      });
+
+      container.appendChild(grid);
+    }
+
+    function renderSongDetail(container, artist, song) {
+      const header = document.createElement('div');
+      header.className = 'mb-5 p-4 md:p-5 rounded-[24px] flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+      header.style.backgroundColor = 'var(--md-sys-color-surface-container-high)';
+
+      const left = document.createElement('div');
+      left.className = 'flex items-center gap-4 min-w-0';
+      left.appendChild(createAvatarBox(song.cover_url || artist.photo_url, 'w-20 h-20 rounded-2xl', 'album'));
+      const meta = document.createElement('div');
+      meta.className = 'min-w-0 space-y-0.5';
+      meta.innerHTML = `
+        <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--md-sys-color-primary);"></div>
+        <h4 class="font-display text-2xl font-bold truncate"></h4>
+        <p class="text-xs" style="color: var(--md-sys-color-on-surface-variant);"></p>`;
+      meta.children[0].textContent = artist.name;
+      meta.children[1].textContent = song.title;
+      meta.children[2].textContent = `${song.track_count} ${song.track_count === 1 ? 'pista guardada' : 'pistas guardadas'} · ${formatMB(song.total_bytes)}`;
+      left.appendChild(meta);
+
+      const right = document.createElement('div');
+      right.className = 'flex items-center gap-2 shrink-0 flex-wrap';
+      const backBtn = document.createElement('button');
+      backBtn.className = 'm3-btn-outlined h-9 px-3.5 text-xs inline-flex items-center gap-1.5';
+      backBtn.innerHTML = '<span class="msr msr-sm">arrow_back</span><span>Volver</span>';
+      backBtn.onclick = () => navigateLibrary(artist.folder, null);
+
+      const artBtn = document.createElement('button');
+      artBtn.className = 'm3-btn-primary-tonal h-9 px-4 text-xs inline-flex items-center gap-1.5';
+      artBtn.innerHTML = '<span class="msr msr-sm">auto_awesome</span><span>Carátula HD</span>';
+      artBtn.onclick = () => refreshFolderArtwork(artist.folder, song.folder, artBtn);
+
+      const finderBtn = document.createElement('button');
+      finderBtn.className = 'm3-btn-outlined h-9 px-3.5 text-xs inline-flex items-center gap-1.5';
+      finderBtn.innerHTML = '<span class="msr msr-sm">folder_open</span><span>Carpeta</span>';
+      finderBtn.onclick = () => revealPath(song.rel_dir);
+
+      right.appendChild(backBtn);
+      right.appendChild(artBtn);
+      right.appendChild(finderBtn);
+
+      header.appendChild(left);
+      header.appendChild(right);
+      container.appendChild(header);
+
+      const list = document.createElement('div');
+      list.className = 'space-y-2.5';
+      song.tracks.forEach(track => list.appendChild(createTrackRow(track)));
+      container.appendChild(list);
+      updateRowPlayIcons();
+    }
+
+    function renderSearchResults(container, query) {
+      const matches = [];
+      (libraryData.artists || []).forEach(artist => {
+        (artist.songs || []).forEach(song => {
+          (song.tracks || []).forEach(track => {
+            const hay = `${artist.name} ${song.title} ${track.name} ${track.track_label}`.toLowerCase();
+            if (hay.includes(query)) matches.push(track);
+          });
+        });
+      });
+
+      if (matches.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'py-10 text-center text-xs';
+        empty.style.color = 'var(--md-sys-color-on-surface-variant)';
+        empty.textContent = `No se encontraron pistas para "${query}".`;
+        container.appendChild(empty);
+        return;
+      }
+      const list = document.createElement('div');
+      list.className = 'space-y-2.5';
+      matches.forEach(track => list.appendChild(createTrackRow(track, true)));
+      container.appendChild(list);
+      updateRowPlayIcons();
+    }
+
+    function createTrackRow(track, showLocation = false) {
+      const meta = TRACK_TYPE_META[track.track_type] || TRACK_TYPE_META.original;
+      const encoded = encodePath(track.rel_path);
+
+      const row = document.createElement('div');
+      row.dataset.trackRow = track.rel_path;
+      row.className = 'm3-card p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all';
+      row.style.borderRadius = '20px';
+
+      const left = document.createElement('div');
+      left.className = 'flex items-center gap-3 min-w-0';
+
+      if (track.is_audio) {
+        const playBtn = document.createElement('button');
+        playBtn.dataset.playBtn = '1';
+        playBtn.className = 'w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 transition-all';
+        playBtn.style.backgroundColor = 'var(--md-sys-color-primary)';
+        playBtn.style.color = 'var(--md-sys-color-on-primary)';
+        playBtn.innerHTML = '<span class="msr msr-fill msr-lg">play_arrow</span>';
+        playBtn.title = 'Reproducir pista';
+        playBtn.onclick = () => playTrack(track);
+        left.appendChild(playBtn);
+      }
+
+      const typeBadgeIcon = document.createElement('div');
+      typeBadgeIcon.className = 'w-10 h-10 rounded-xl flex items-center justify-center shrink-0';
+      typeBadgeIcon.style.backgroundColor = meta.bgVar;
+      typeBadgeIcon.style.color = meta.fgVar;
+      typeBadgeIcon.innerHTML = `<span class="msr msr-fill">${meta.icon}</span>`;
+      left.appendChild(typeBadgeIcon);
+
+      const info = document.createElement('div');
+      info.className = 'min-w-0';
+      const titleLine = document.createElement('div');
+      titleLine.className = 'text-xs sm:text-sm font-semibold truncate' + (track.is_audio ? ' cursor-pointer hover:underline' : '');
+      titleLine.textContent = track.name;
+      if (track.is_audio) titleLine.onclick = () => playTrack(track);
+
+      const subLine = document.createElement('div');
+      subLine.className = 'flex items-center gap-1.5 flex-wrap mt-1 text-[11px]';
+      subLine.style.color = 'var(--md-sys-color-on-surface-variant)';
+
+      const pill = document.createElement('span');
+      pill.className = 'px-2 py-0.5 rounded-md text-[10px] font-semibold';
+      pill.style.backgroundColor = meta.bgVar;
+      pill.style.color = meta.fgVar;
+      pill.textContent = meta.badge;
+
+      const extPill = document.createElement('span');
+      extPill.className = 'px-1.5 py-0.5 rounded-md font-mono font-bold text-[10px] uppercase';
+      extPill.style.backgroundColor = 'var(--md-sys-color-surface-container-highest)';
+      extPill.textContent = track.ext;
+
+      const sizeSpan = document.createElement('span');
+      sizeSpan.textContent = showLocation
+        ? `${formatMB(track.size_bytes)} · ${track.artist} / ${track.song_title}`
+        : formatMB(track.size_bytes);
+
+      subLine.appendChild(pill);
+      subLine.appendChild(extPill);
+      subLine.appendChild(sizeSpan);
+      info.appendChild(titleLine);
+      info.appendChild(subLine);
+      left.appendChild(info);
+
+      const actions = document.createElement('div');
+      actions.className = 'flex items-center gap-1.5 shrink-0';
+
+      const dl = document.createElement('a');
+      dl.href = engineUrl(`/api/download/${encoded}`);
+      dl.download = track.name;
+      dl.className = 'm3-btn-primary-tonal h-9 px-3.5 text-xs inline-flex items-center gap-1.5';
+      dl.innerHTML = '<span class="msr msr-sm">download</span><span class="hidden md:inline">Bajar</span>';
+      dl.title = 'Descargar archivo';
+
+      const finder = createM3IconBtn('folder_open', 'Mostrar en carpeta', () => revealPath(track.rel_path));
+      const del = createM3IconBtn('delete', 'Eliminar pista', () => deleteTrack(track.rel_path));
+      del.style.color = 'var(--md-sys-color-error)';
+
+      actions.appendChild(dl);
+      actions.appendChild(finder);
+      actions.appendChild(del);
+
+      row.appendChild(left);
+      row.appendChild(actions);
+      return row;
+    }
+
+    function createAvatarBox(imgUrl, sizeCls, fallbackIcon) {
+      const box = document.createElement('div');
+      box.className = `${sizeCls} overflow-hidden flex items-center justify-center shrink-0`;
+      box.style.backgroundColor = 'var(--md-sys-color-surface-container-highest)';
+      box.style.color = 'var(--md-sys-color-on-surface-variant)';
+      if (imgUrl) {
+        const img = document.createElement('img');
+        img.src = imgUrl;
+        img.className = 'w-full h-full object-cover';
+        box.appendChild(img);
+      } else {
+        box.innerHTML = `<span class="msr msr-fill msr-lg">${fallbackIcon}</span>`;
+      }
+      return box;
+    }
+
+    function createM3IconBtn(iconName, title, onClick) {
+      const btn = document.createElement('button');
+      btn.className = 'm3-icon-btn-tonal';
+      btn.style.width = '36px';
+      btn.style.height = '36px';
+      btn.title = title;
+      btn.innerHTML = `<span class="msr msr-sm">${iconName}</span>`;
+      btn.onclick = onClick;
+      return btn;
+    }
+
+    async function refreshFolderArtwork(artistFolder, songFolder, btnEl) {
+      if (engineMode !== 'studio') return;
+      const origHtml = btnEl ? btnEl.innerHTML : null;
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.innerHTML = '<span class="msr msr-sm m3-spin">progress_activity</span>';
+      }
+      try {
+        await fetch(engineUrl('/api/library/refresh-art'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ artist_folder: artistFolder, song_folder: songFolder })
+        });
+        await loadLibrary();
+      } finally {
+        if (btnEl && origHtml) {
+          btnEl.disabled = false;
+          btnEl.innerHTML = origHtml;
+        }
+      }
+    }
+
+    async function revealPath(relPath) {
+      if (engineMode !== 'studio') return;
+      await fetch(engineUrl(`/api/reveal/${encodePath(relPath)}`), { method: 'POST' });
+    }
+
+    async function openDownloadsFolder() {
+      if (engineMode !== 'studio') {
+        toggleEngineDialog();
+        return;
+      }
+      await fetch(engineUrl('/api/open-folder'), { method: 'POST' });
+    }
+
+    async function deleteTrack(relPath) {
+      if (engineMode !== 'studio') return;
+      if (activePlayingRelPath === relPath) closeDockedPlayer();
+      await fetch(engineUrl(`/api/files/${encodePath(relPath)}`), { method: 'DELETE' });
+      await loadLibrary();
+    }
+
+    /* ==================== M3 PRACTICE PLAYER ==================== */
+
+    function playTrack(track) {
+      const dock = document.getElementById('dockedPlayer');
+      const player = document.getElementById('globalAudioPlayer');
+
+      if (activePlayingRelPath === track.rel_path && player.src) {
+        if (player.paused) player.play().catch(() => {});
+        else player.pause();
+        updateRowPlayIcons();
+        return;
+      }
+
+      activePlayingRelPath = track.rel_path;
+      document.getElementById('dockedTrackTitle').textContent = track.name;
+      document.getElementById('dockedTrackExt').textContent = (track.ext || 'audio').toUpperCase();
+      document.getElementById('dockedTrackSubtitle').textContent =
+        track.artist ? `${track.artist} · ${track.song_title || ''}` : 'Reproductor de práctica';
+
+      const coverImg = document.getElementById('dockedCoverImg');
+      const coverIcon = document.getElementById('dockedCoverIcon');
+      if (track.cover_url) {
+        coverImg.src = track.cover_url;
+        coverImg.classList.remove('hidden');
+        coverIcon.classList.add('hidden');
+      } else {
+        coverImg.classList.add('hidden');
+        coverIcon.classList.remove('hidden');
+      }
+
+      dock.classList.remove('hidden');
+
+      player.src = engineUrl(`/api/download/${encodePath(track.rel_path)}?inline=1`);
+      player.loop = isLooping;
+      player.preservesPitch = true;
+      player.mozPreservesPitch = true;
+      player.webkitPreservesPitch = true;
+      player.playbackRate = currentRate;
+      player.play().catch(err => showError(`No se pudo reproducir la pista: ${err.message}`));
+      updateRowPlayIcons();
+    }
+
+    function seekPlayer(deltaSeconds) {
+      const player = document.getElementById('globalAudioPlayer');
+      if (!player || !player.src) return;
+      player.currentTime = Math.max(0, Math.min(player.duration || Infinity, (player.currentTime || 0) + deltaSeconds));
+    }
+
+    function setPlaybackRate(rate) {
+      currentRate = rate;
+      const player = document.getElementById('globalAudioPlayer');
+      if (player) {
+        player.preservesPitch = true;
+        player.mozPreservesPitch = true;
+        player.webkitPreservesPitch = true;
+        player.playbackRate = rate;
+      }
+      document.querySelectorAll('.rate-btn').forEach(btn => {
+        btn.classList.toggle('active', parseFloat(btn.dataset.rate) === rate);
+      });
+    }
+
+    function toggleLoop() {
+      isLooping = !isLooping;
+      const player = document.getElementById('globalAudioPlayer');
+      if (player) player.loop = isLooping;
+      document.getElementById('loopToggleBtn').classList.toggle('selected', isLooping);
+    }
+
+    function closeDockedPlayer() {
+      const player = document.getElementById('globalAudioPlayer');
+      player.pause();
+      player.src = '';
+      activePlayingRelPath = null;
+      document.getElementById('dockedPlayer').classList.add('hidden');
+      updateRowPlayIcons();
+    }
+
+    function updateRowPlayIcons() {
+      const player = document.getElementById('globalAudioPlayer');
+      const isPlaying = player && !player.paused && !player.ended;
+      document.querySelectorAll('[data-track-row]').forEach(row => {
+        const rel = row.dataset.trackRow;
+        const btn = row.querySelector('[data-play-btn]');
+        const active = rel === activePlayingRelPath;
+        row.style.borderColor = active ? 'var(--md-sys-color-primary)' : '';
+        row.style.backgroundColor = active ? 'var(--md-sys-color-surface-container-high)' : '';
+        if (btn) {
+          if (active && isPlaying) {
+            btn.style.backgroundColor = 'var(--md-sys-color-secondary)';
+            btn.style.color = 'var(--md-sys-color-on-secondary)';
+            btn.innerHTML = '<span class="msr msr-fill msr-lg">pause</span>';
+            btn.title = 'Pausar';
+          } else {
+            btn.style.backgroundColor = 'var(--md-sys-color-primary)';
+            btn.style.color = 'var(--md-sys-color-on-primary)';
+            btn.innerHTML = '<span class="msr msr-fill msr-lg">play_arrow</span>';
+            btn.title = 'Reproducir pista';
+          }
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      initTheme();
+      await detectEngine();
+      loadLibrary();
+      document.getElementById('urlInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter') fetchVideoInfo();
+      });
+      const player = document.getElementById('globalAudioPlayer');
+      if (player) {
+        player.addEventListener('play', updateRowPlayIcons);
+        player.addEventListener('pause', updateRowPlayIcons);
+        player.addEventListener('ended', updateRowPlayIcons);
+      }
+    });
+  </script>
+</body>
+</html>
