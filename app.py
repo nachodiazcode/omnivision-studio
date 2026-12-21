@@ -179,6 +179,10 @@ class LoginRequest(BaseModel):
     password: str = Field(..., min_length=1, max_length=128)
 
 
+class FavoriteToggleRequest(BaseModel):
+    rel_path: str = Field(..., min_length=1, max_length=500)
+
+
 def get_jwt_secret() -> str:
     env_secret = os.getenv("OMNIVISION_JWT_SECRET")
     if env_secret and len(env_secret.strip()) >= 16:
@@ -2247,7 +2251,22 @@ async def upload_custom_artwork(req: UploadArtRequest, current_user: dict = Depe
         return await asyncio.to_thread(_save_video)
 
     is_portrait = target_album_name is None
-    square_jpeg = to_square_jpeg(raw_bytes, max_size=1200, portrait=is_portrait)
+    if is_portrait:
+        # Preserve wide landscape framing for artist photos/banners (so group shots aren't cropped)
+        try:
+            with Image.open(io.BytesIO(raw_bytes)) as im:
+                im = im.convert("RGB")
+                if min(im.size) < 180:
+                    square_jpeg = None
+                else:
+                    im.thumbnail((1600, 1600), Image.Resampling.LANCZOS)
+                    out = io.BytesIO()
+                    im.save(out, format="JPEG", quality=92, optimize=True)
+                    square_jpeg = out.getvalue()
+        except Exception:
+            square_jpeg = None
+    else:
+        square_jpeg = to_square_jpeg(raw_bytes, max_size=1200, portrait=False)
     if not square_jpeg:
         raise HTTPException(status_code=400, detail="No se pudo procesar la imagen (usa JPG, PNG, WebP o MP4).")
 
@@ -2386,3 +2405,97 @@ async def delete_file(filepath: str, current_user: dict = Depends(get_current_us
                             shutil.rmtree(artist_dir, ignore_errors=True)
 
     return {"status": "deleted", "file": filepath}
+
+
+def _favorites_file() -> Path:
+    AUTH_DATA_DIR.mkdir(parents=True, exist_ok=True)
+    return AUTH_DATA_DIR / "favorites.json"
+
+
+def load_all_favorites() -> dict[str, list[str]]:
+    fp = _favorites_file()
+    if not fp.exists():
+        return {}
+    try:
+        data = json.loads(fp.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def save_all_favorites(data: dict[str, list[str]]) -> None:
+    fp = _favorites_file()
+    tmp = fp.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(fp)
+
+
+def extract_embedded_lyrics(target: Path) -> Optional[str]:
+    ext = target.suffix.lower()
+    try:
+        if ext == ".m4a":
+            mp4 = MP4(str(target))
+            if mp4.tags and "\xa9lyr" in mp4.tags and mp4.tags["\xa9lyr"]:
+                text = str(mp4.tags["\xa9lyr"][0]).strip()
+                if text:
+                    return text
+        elif ext == ".mp3":
+            tags = ID3(str(target))
+            for frame in tags.getall("USLT"):
+                text = str(frame.text).strip()
+                if text:
+                    return text
+    except Exception:
+        return None
+    return None
+
+
+@app.get("/api/favorites")
+async def get_favorites(current_user: dict = Depends(get_current_user)):
+    with _auth_lock:
+        all_favs = load_all_favorites()
+    return {"favorites": all_favs.get(current_user["id"], [])}
+
+
+@app.post("/api/favorites/toggle")
+async def toggle_favorite(req: FavoriteToggleRequest, current_user: dict = Depends(get_current_user)):
+    user_dir = get_user_download_dir(current_user)
+    target = safe_resolve_under(user_dir, req.rel_path)
+    if not target.is_file():
+        raise HTTPException(status_code=404, detail="Pista no encontrada.")
+    rel_norm = target.relative_to(user_dir).as_posix()
+    with _auth_lock:
+        all_favs = load_all_favorites()
+        user_favs = list(all_favs.get(current_user["id"], []))
+        if rel_norm in user_favs:
+            user_favs.remove(rel_norm)
+            liked = False
+        else:
+            user_favs.insert(0, rel_norm)
+            liked = True
+        all_favs[current_user["id"]] = user_favs
+        save_all_favorites(all_favs)
+    return {"liked": liked, "favorites": user_favs}
+
+
+@app.get("/api/track-lyrics/{filepath:path}")
+async def get_track_lyrics(filepath: str, current_user: dict = Depends(get_current_user)):
+    user_dir = get_user_download_dir(current_user)
+    target = safe_resolve_under(user_dir, filepath)
+    if not target.is_file():
+        raise HTTPException(status_code=404, detail="Pista no encontrada.")
+
+    embedded = await asyncio.to_thread(extract_embedded_lyrics, target)
+    if embedded:
+        return {"status": "success", "lyrics": embedded, "source": "embedded"}
+
+    # Fallback to LRCLIB using folder hierarchy (Artist / Album / Song)
+    song_dir = target.parent
+    album_dir = song_dir.parent
+    artist_dir = album_dir.parent
+    song_title = song_dir.name if song_dir != user_dir else target.stem
+    artist_name = artist_dir.name if artist_dir != user_dir else ""
+    result = await search_lrclib_lyrics(song_title, artist_name)
+    if result and result.get("lyrics"):
+        return {"status": "success", "lyrics": result["lyrics"], "source": "LRCLIB"}
+    return {"status": "not_found", "lyrics": ""}

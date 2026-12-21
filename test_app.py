@@ -67,7 +67,7 @@ def test_health_and_clean_branding():
     assert "Mi Biblioteca" in text
     assert "Estudio Backing Track" in text
     assert "JWT" in text
-    for forbidden in ("Apple Music", "Apple", "apple", "GPU M1", "GPU Local (MPS)", "MPS", "Mi Drive", "Visión Multimodal con Gemini", "Finder", ">memory<"):
+    for forbidden in ("Spotify", "spotify", "Apple Music", "Apple", "apple", "GPU M1", "GPU Local (MPS)", "MPS", "Mi Drive", "Visión Multimodal con Gemini", "Finder", ">memory<"):
         assert forbidden not in text, f"Forbidden string found in UI: {forbidden}"
 
 
@@ -265,6 +265,22 @@ def test_cached_stems_album_folders_and_library_tree(tmp_path, monkeypatch):
         media_resp = c.get(anim_url.split("?")[0], headers=headers)
         assert media_resp.status_code == 200
         assert media_resp.headers["content-type"].startswith("video/mp4")
+
+        # Test embedded track lyrics endpoint & private favorites toggle
+        lyr_resp = c.get(f"/api/track-lyrics/{res1['rel_path']}", headers=headers)
+        assert lyr_resp.status_code == 200
+        assert lyr_resp.json()["status"] == "success"
+        assert "Letra de prueba" in lyr_resp.json()["lyrics"]
+
+        fav_on = c.post("/api/favorites/toggle", headers=headers, json={"rel_path": res1["rel_path"]})
+        assert fav_on.status_code == 200
+        assert fav_on.json()["liked"] is True
+        assert res1["rel_path"] in fav_on.json()["favorites"]
+        assert c.get("/api/favorites", headers=headers).json()["favorites"] == [res1["rel_path"]]
+
+        fav_off = c.post("/api/favorites/toggle", headers=headers, json={"rel_path": res1["rel_path"]})
+        assert fav_off.json()["liked"] is False
+        assert fav_off.json()["favorites"] == []
 
 
 def test_migrate_legacy_two_level_preserves_custom_album_cover(tmp_path, monkeypatch):
