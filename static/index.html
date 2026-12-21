@@ -108,7 +108,7 @@
         radial-gradient(ellipse 50% 30% at 55% 8%, color-mix(in srgb, var(--md-sys-color-teal-container) 28%, transparent), transparent 55%);
       background-attachment: fixed;
       color: var(--md-sys-color-on-surface);
-      font-family: 'Roboto', system-ui, -apple-system, sans-serif;
+      font-family: 'Roboto', system-ui, sans-serif;
       transition: background-color 0.22s ease, color 0.22s ease;
       min-height: 100vh;
     }
@@ -390,6 +390,121 @@
 </head>
 <body class="antialiased">
 
+  <!-- ==================== M3 PRIVATE JWT AUTH GATE ==================== -->
+  <div id="authGate" class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 relative">
+    <button
+      onclick="toggleTheme()"
+      title="Cambiar tema Claro / Oscuro"
+      class="m3-icon-btn-tonal fixed top-4 right-4 z-20"
+    >
+      <span id="themeIconAuth" class="msr">dark_mode</span>
+    </button>
+
+    <div class="w-full max-w-md m3-card p-7 sm:p-8 space-y-6 shadow-xl">
+      <div class="flex flex-col items-center text-center gap-3">
+        <div
+          class="w-16 h-16 rounded-3xl flex items-center justify-center shadow-md"
+          style="background: linear-gradient(135deg, var(--md-sys-color-primary), var(--md-sys-color-secondary)); color: #FFFFFF;"
+        >
+          <span class="msr msr-fill" style="font-size:32px;">music_note</span>
+        </div>
+        <div class="harmony-bar"></div>
+        <div>
+          <h1 class="font-display text-2xl font-bold tracking-tight">OmniVision Studio</h1>
+          <p id="authSubtitle" class="text-xs mt-1" style="color: var(--md-sys-color-on-surface-variant);">
+            Inicia sesión para acceder a tus pistas y biblioteca privada
+          </p>
+        </div>
+        <span
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold"
+          style="background-color: var(--md-sys-color-teal-container); color: var(--md-sys-color-on-teal-container);"
+        >
+          <span class="msr msr-sm msr-fill">lock</span>
+          <span>Biblioteca privada protegida con JWT</span>
+        </span>
+      </div>
+
+      <!-- Segmented Tabs: Login / Register -->
+      <div class="m3-segmented w-full grid grid-cols-2">
+        <button id="tabLoginBtn" type="button" onclick="setAuthMode('login')" class="m3-seg-btn active justify-center">
+          <span class="msr msr-sm">login</span><span>Iniciar sesión</span>
+        </button>
+        <button id="tabRegisterBtn" type="button" onclick="setAuthMode('register')" class="m3-seg-btn justify-center">
+          <span class="msr msr-sm">person_add</span><span>Crear cuenta</span>
+        </button>
+      </div>
+
+      <div
+        id="authErrorBox"
+        class="hidden p-3 rounded-2xl text-xs flex items-center gap-2"
+        style="background-color: var(--md-sys-color-error-container); color: var(--md-sys-color-on-error-container);"
+      >
+        <span class="msr msr-sm msr-fill shrink-0">error</span>
+        <span id="authErrorText" class="font-medium"></span>
+      </div>
+
+      <form id="authForm" onsubmit="submitAuthForm(event)" class="space-y-4">
+        <div>
+          <label for="authUsername" class="block text-[11px] font-semibold mb-1.5 px-1" style="color: var(--md-sys-color-on-surface-variant);">Usuario</label>
+          <input
+            id="authUsername"
+            type="text"
+            autocomplete="username"
+            required
+            placeholder="ej: nacho"
+            class="m3-input w-full px-4 py-3 text-sm"
+          />
+        </div>
+
+        <div id="authDisplayNameWrap" class="hidden">
+          <label for="authDisplayName" class="block text-[11px] font-semibold mb-1.5 px-1" style="color: var(--md-sys-color-on-surface-variant);">Nombre visible (opcional)</label>
+          <input
+            id="authDisplayName"
+            type="text"
+            placeholder="ej: Ignacio"
+            class="m3-input w-full px-4 py-3 text-sm"
+          />
+        </div>
+
+        <div>
+          <label for="authPassword" class="block text-[11px] font-semibold mb-1.5 px-1" style="color: var(--md-sys-color-on-surface-variant);">Contraseña</label>
+          <div class="relative">
+            <input
+              id="authPassword"
+              type="password"
+              autocomplete="current-password"
+              required
+              minlength="6"
+              placeholder="Mínimo 6 caracteres"
+              class="m3-input w-full px-4 py-3 pr-11 text-sm"
+            />
+            <button
+              type="button"
+              onclick="toggleAuthPassword()"
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center"
+              style="color: var(--md-sys-color-on-surface-variant);"
+              title="Mostrar u ocultar contraseña"
+            >
+              <span id="authPwIcon" class="msr msr-sm">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <button id="authSubmitBtn" type="submit" class="m3-btn-filled w-full h-12 text-sm inline-flex items-center justify-center gap-2">
+          <span class="msr msr-sm">vpn_key</span>
+          <span id="authSubmitLabel">Iniciar sesión</span>
+        </button>
+      </form>
+
+      <p id="authHintText" class="text-[11px] text-center leading-relaxed" style="color: var(--md-sys-color-on-surface-variant);">
+        Tus archivos descargados, carátulas y pistas separadas permanecen privados bajo tu sesión JWT.
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== PROTECTED APP SHELL ==================== -->
+  <div id="appShell" class="hidden">
+
   <!-- ==================== M3 NAVIGATION RAIL (Desktop) ==================== -->
   <aside
     class="hidden md:flex fixed left-0 top-0 bottom-0 w-[92px] z-40 flex-col items-center justify-between py-5 border-r"
@@ -432,6 +547,9 @@
       <button id="themeToggleBtn" onclick="toggleTheme()" title="Cambiar tema Claro / Oscuro" class="m3-icon-btn">
         <span id="themeIcon" class="msr">dark_mode</span>
       </button>
+      <button onclick="logoutUser()" title="Cerrar sesión" class="m3-icon-btn" style="color: var(--md-sys-color-error);">
+        <span class="msr">logout</span>
+      </button>
     </div>
   </aside>
 
@@ -463,6 +581,10 @@
       <div class="m3-rail-pill"><span id="themeIconMobile" class="msr">dark_mode</span></div>
       <span>Tema</span>
     </button>
+    <button onclick="logoutUser()" class="m3-rail-item">
+      <div class="m3-rail-pill"><span class="msr">logout</span></div>
+      <span>Salir</span>
+    </button>
   </nav>
 
   <!-- ==================== MAIN WORKSPACE ==================== -->
@@ -486,18 +608,38 @@
 
       <div class="flex items-center gap-2 shrink-0">
         <button
-          id="gpuStatusPill"
+          id="engineRemotePill"
           onclick="toggleEngineDialog()"
-          title="Ver o configurar motor de conversión"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-opacity hover:opacity-90"
-          style="background-color: var(--md-sys-color-teal-container); color: var(--md-sys-color-on-teal-container);"
+          title="Configurar servidor de conversión"
+          class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-opacity hover:opacity-90"
+          style="background-color: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container);"
         >
-          <span class="msr msr-sm msr-fill">memory</span>
-          <span>GPU Local</span>
+          <span class="msr msr-sm">cloud</span>
+          <span>Modo Web · Conectar</span>
         </button>
+
+        <div
+          id="userAccountPill"
+          class="inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full text-xs font-semibold"
+          style="background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);"
+          title="Sesión privada protegida con JWT"
+        >
+          <span
+            id="userPillAvatar"
+            class="w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold uppercase"
+            style="background-color: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary);"
+          >U</span>
+          <span id="userPillName" class="max-w-[110px] truncate">Usuario</span>
+          <span class="msr msr-sm msr-fill" style="color: var(--md-sys-color-teal);">verified_user</span>
+        </div>
+
         <button onclick="openDownloadsFolder()" class="hidden sm:inline-flex m3-btn-outlined h-9 px-3.5 text-xs items-center gap-1.5">
           <span class="msr msr-sm" style="color: var(--md-sys-color-tertiary);">folder_open</span>
           <span>Abrir carpeta</span>
+        </button>
+
+        <button onclick="logoutUser()" title="Cerrar sesión" class="m3-icon-btn-tonal" style="width:36px; height:36px; color: var(--md-sys-color-error);">
+          <span class="msr msr-sm">logout</span>
         </button>
       </div>
     </header>
@@ -618,14 +760,18 @@
                   </span>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
                   <div>
-                    <label class="block text-[11px] font-medium mb-1 px-1" style="color: var(--md-sys-color-on-surface-variant);">Carpeta de Canción / Título</label>
+                    <label class="block text-[11px] font-medium mb-1 px-1" style="color: var(--md-sys-color-on-surface-variant);">Título de Canción</label>
                     <input type="text" id="tagTitle" oninput="updateDestPreview()" class="m3-input w-full px-3.5 py-2.5 text-xs font-medium" />
                   </div>
                   <div>
-                    <label class="block text-[11px] font-medium mb-1 px-1" style="color: var(--md-sys-color-on-surface-variant);">Carpeta de Artista</label>
+                    <label class="block text-[11px] font-medium mb-1 px-1" style="color: var(--md-sys-color-on-surface-variant);">Artista</label>
                     <input type="text" id="tagArtist" oninput="updateDestPreview()" class="m3-input w-full px-3.5 py-2.5 text-xs font-medium" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-medium mb-1 px-1" style="color: var(--md-sys-color-on-surface-variant);">Álbum</label>
+                    <input type="text" id="tagAlbum" oninput="updateDestPreview()" placeholder="Detección automática" class="m3-input w-full px-3.5 py-2.5 text-xs font-medium" />
                   </div>
                 </div>
               </div>
@@ -782,7 +928,7 @@
                     <button onclick="openReadyInLibrary()" class="m3-btn-tonal h-9 px-4 text-xs inline-flex items-center gap-1.5">
                       <span class="msr msr-sm">library_music</span><span>Ver en Biblioteca</span>
                     </button>
-                    <button id="revealFinderBtn" onclick="revealCurrentFile()" class="m3-btn-outlined h-9 px-3.5 text-xs inline-flex items-center gap-1.5">
+                    <button id="revealFolderBtn" onclick="revealCurrentFile()" class="m3-btn-outlined h-9 px-3.5 text-xs inline-flex items-center gap-1.5">
                       <span class="msr msr-sm">folder_open</span><span>Carpeta</span>
                     </button>
                   </div>
@@ -945,8 +1091,8 @@
     </main>
   </div>
 
-  <!-- Hidden File Input for Custom Cover / Artist Photo Upload -->
-  <input type="file" id="customArtFileInput" accept="image/jpeg,image/png,image/webp" class="hidden" onchange="handleCustomArtSelected(event)" />
+  <!-- Hidden File Input for Custom Cover (Image or Animated MP4 Loop) / Artist Photo Upload -->
+  <input type="file" id="customArtFileInput" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" class="hidden" onchange="handleCustomArtSelected(event)" />
 
   <!-- ==================== M3 ENGINE CONNECTION DIALOG ==================== -->
   <div id="engineDialog" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
@@ -1001,6 +1147,7 @@
             class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 overflow-hidden"
             style="background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);"
           >
+            <video id="dockedCoverVideo" src="" muted loop autoplay playsinline class="hidden w-full h-full object-cover"></video>
             <img id="dockedCoverImg" src="" alt="" class="hidden w-full h-full object-cover">
             <span id="dockedCoverIcon" class="msr msr-fill msr-lg">music_note</span>
           </div>
@@ -1046,6 +1193,8 @@
     </div>
   </div>
 
+  </div><!-- /#appShell -->
+
   <script>
     let currentVideoData = null;
     let pollInterval = null;
@@ -1057,11 +1206,15 @@
     let engineBase = IS_LOCAL_HOST ? '' : RENDER_FALLBACK_URL;
     let engineMode = IS_LOCAL_HOST ? 'studio' : 'render';
 
+    let authToken = localStorage.getItem('omnivision_jwt') || null;
+    let currentUser = null;
+    let authMode = 'login';
+
     let libraryData = null;
     let currentView = 'studio';
     let libraryLayout = 'grid';
     let selectedArtistFolder = null;
-    let selectedSongFolder = null;
+    let selectedAlbumFolder = null;
 
     let activePlayingRelPath = null;
     let currentRate = 1;
@@ -1135,11 +1288,171 @@
     function applyTheme(theme) {
       const iconName = theme === 'dark' ? 'light_mode' : 'dark_mode';
       document.documentElement.classList.toggle('dark', theme === 'dark');
-      const dIcon = document.getElementById('themeIcon');
-      const mIcon = document.getElementById('themeIconMobile');
-      if (dIcon) dIcon.textContent = iconName;
-      if (mIcon) mIcon.textContent = iconName;
+      ['themeIcon', 'themeIconMobile', 'themeIconAuth'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = iconName;
+      });
       localStorage.setItem('omnivision_theme', theme);
+    }
+
+    /* ==================== JWT AUTHENTICATION ==================== */
+
+    function showAuthError(msg) {
+      const box = document.getElementById('authErrorBox');
+      const txt = document.getElementById('authErrorText');
+      if (txt) txt.textContent = msg;
+      if (box) box.classList.remove('hidden');
+    }
+
+    function hideAuthError() {
+      document.getElementById('authErrorBox')?.classList.add('hidden');
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      hideAuthError();
+      const isReg = mode === 'register';
+      document.getElementById('tabLoginBtn').classList.toggle('active', !isReg);
+      document.getElementById('tabRegisterBtn').classList.toggle('active', isReg);
+      document.getElementById('authDisplayNameWrap').classList.toggle('hidden', !isReg);
+      document.getElementById('authSubmitLabel').textContent = isReg ? 'Crear cuenta privada' : 'Iniciar sesión';
+      document.getElementById('authPassword').autocomplete = isReg ? 'new-password' : 'current-password';
+      document.getElementById('authSubtitle').textContent = isReg
+        ? 'Crea tu cuenta personal para proteger tu biblioteca y descargas'
+        : 'Inicia sesión para acceder a tus pistas y biblioteca privada';
+    }
+
+    function toggleAuthPassword() {
+      const inp = document.getElementById('authPassword');
+      const icon = document.getElementById('authPwIcon');
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      icon.textContent = show ? 'visibility_off' : 'visibility';
+    }
+
+    function showAuthGate(message = null, preferRegister = false) {
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('authGate').classList.remove('hidden');
+      setAuthMode(preferRegister ? 'register' : 'login');
+      if (message) showAuthError(message);
+    }
+
+    function showAppShell(user) {
+      currentUser = user;
+      const display = user?.display_name || user?.username || 'Usuario';
+      const nameEl = document.getElementById('userPillName');
+      const avatarEl = document.getElementById('userPillAvatar');
+      if (nameEl) nameEl.textContent = display;
+      if (avatarEl) avatarEl.textContent = display.charAt(0).toUpperCase();
+      document.getElementById('authGate').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+    }
+
+    async function authFetch(url, options = {}) {
+      const headers = new Headers(options.headers || {});
+      if (authToken && !headers.has('Authorization')) {
+        headers.set('Authorization', `Bearer ${authToken}`);
+      }
+      const resp = await fetch(url, {
+        ...options,
+        headers,
+        credentials: 'include',
+      });
+      if (resp.status === 401 && engineMode === 'studio') {
+        authToken = null;
+        currentUser = null;
+        localStorage.removeItem('omnivision_jwt');
+        libraryData = null;
+        closeDockedPlayer();
+        showAuthGate('Tu sesión expiró. Inicia sesión nuevamente.');
+      }
+      return resp;
+    }
+
+    async function checkAuthSession() {
+      if (engineMode !== 'studio') {
+        showAppShell({ username: 'Invitado', display_name: 'Modo Web' });
+        return true;
+      }
+      try {
+        const headers = authToken ? { Authorization: `Bearer ${authToken}` } : {};
+        const resp = await fetch(engineUrl('/api/auth/status'), {
+          headers,
+          credentials: 'include',
+        });
+        if (!resp.ok) {
+          showAuthGate();
+          return false;
+        }
+        const data = await resp.json();
+        if (data.authenticated && data.user) {
+          showAppShell(data.user);
+          return true;
+        }
+        authToken = null;
+        localStorage.removeItem('omnivision_jwt');
+        showAuthGate(null, !data.has_users);
+        return false;
+      } catch (_) {
+        showAuthGate('No se pudo conectar con el servidor local.');
+        return false;
+      }
+    }
+
+    async function submitAuthForm(event) {
+      event.preventDefault();
+      hideAuthError();
+      const username = document.getElementById('authUsername').value.trim();
+      const password = document.getElementById('authPassword').value;
+      const displayName = document.getElementById('authDisplayName').value.trim();
+      const btn = document.getElementById('authSubmitBtn');
+
+      btn.disabled = true;
+      try {
+        const endpoint = authMode === 'register' ? '/api/auth/register' : '/api/auth/login';
+        const payload = authMode === 'register'
+          ? { username, password, display_name: displayName || null }
+          : { username, password };
+
+        const resp = await fetch(engineUrl(endpoint), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify(payload),
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) {
+          showAuthError(data.detail || 'No se pudo autenticar.');
+          return;
+        }
+        authToken = data.access_token;
+        localStorage.setItem('omnivision_jwt', authToken);
+        document.getElementById('authPassword').value = '';
+        showAppShell(data.user);
+        await loadLibrary();
+      } catch (err) {
+        showAuthError('Error de conexión con el servidor.');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function logoutUser() {
+      try {
+        if (engineMode === 'studio') {
+          await fetch(engineUrl('/api/auth/logout'), { method: 'POST', credentials: 'include' });
+        }
+      } catch (_) {}
+      authToken = null;
+      currentUser = null;
+      libraryData = null;
+      selectedArtistFolder = null;
+      selectedAlbumFolder = null;
+      localStorage.removeItem('omnivision_jwt');
+      closeDockedPlayer();
+      const libBox = document.getElementById('libraryContent');
+      if (libBox) libBox.innerHTML = '';
+      showAuthGate();
     }
 
     function toggleTheme() {
@@ -1181,8 +1494,8 @@
 
     function updateDestPreview() {
       const a = document.getElementById('tagArtist').value.trim() || 'Artista';
-      const t = document.getElementById('tagTitle').value.trim() || 'Canción';
-      document.getElementById('destFolderText').textContent = `Biblioteca / ${a} / ${t}`;
+      const alb = document.getElementById('tagAlbum').value.trim() || document.getElementById('tagTitle').value.trim() || 'Álbum';
+      document.getElementById('destFolderText').textContent = `Biblioteca / ${a} / ${alb}`;
     }
 
     function updateLyricsReadyState() {
@@ -1244,17 +1557,11 @@
     }
 
     async function detectEngine() {
-      const pill = document.getElementById('gpuStatusPill');
+      const remotePill = document.getElementById('engineRemotePill');
       if (IS_LOCAL_HOST) {
         engineBase = '';
         engineMode = 'studio';
-        const data = await probeStudioHealth('');
-        if (pill) {
-          const label = data?.device === 'mps' ? 'GPU Local (MPS)' : 'Motor Local';
-          pill.style.backgroundColor = 'var(--md-sys-color-teal-container)';
-          pill.style.color = 'var(--md-sys-color-on-teal-container)';
-          pill.innerHTML = `<span class="msr msr-sm msr-fill">memory</span><span>${label}</span>`;
-        }
+        if (remotePill) remotePill.classList.add('hidden');
         return;
       }
 
@@ -1266,23 +1573,14 @@
         if (data) {
           engineBase = base;
           engineMode = 'studio';
-          if (pill) {
-            const label = data.device === 'mps' ? 'Studio Local Conectado' : 'Motor Conectado';
-            pill.style.backgroundColor = 'var(--md-sys-color-teal-container)';
-            pill.style.color = 'var(--md-sys-color-on-teal-container)';
-            pill.innerHTML = `<span class="msr msr-sm msr-fill">memory</span><span>${label}</span>`;
-          }
+          if (remotePill) remotePill.classList.add('hidden');
           return;
         }
       }
 
       engineBase = custom || RENDER_FALLBACK_URL;
       engineMode = 'render';
-      if (pill) {
-        pill.style.backgroundColor = 'var(--md-sys-color-tertiary-container)';
-        pill.style.color = 'var(--md-sys-color-on-tertiary-container)';
-        pill.innerHTML = `<span class="msr msr-sm">cloud</span><span>Modo Web · Conectar</span>`;
-      }
+      if (remotePill) remotePill.classList.remove('hidden');
     }
 
     async function fetchVideoInfo() {
@@ -1298,7 +1596,7 @@
       fetchBtn.innerHTML = `<span class="msr msr-sm m3-spin">progress_activity</span><span>Cargando...</span>`;
 
       try {
-        const resp = await fetch('/api/info', {
+        const resp = await authFetch(engineUrl('/api/info'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ url })
@@ -1328,6 +1626,7 @@
       document.getElementById('videoViews').textContent = `${data.view_count} vistas`;
       document.getElementById('tagTitle').value = data.clean_title;
       document.getElementById('tagArtist').value = data.clean_artist;
+      document.getElementById('tagAlbum').value = data.clean_album || data.clean_title || '';
       document.getElementById('stemCacheBadge').classList.toggle('hidden', !data.has_cached_stems);
       updateDestPreview();
 
@@ -1362,7 +1661,7 @@
       indicator.style.color = 'var(--md-sys-color-on-tertiary-container)';
 
       try {
-        const resp = await fetch('/api/lyrics', {
+        const resp = await authFetch(engineUrl('/api/lyrics'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ title, artist })
@@ -1414,6 +1713,7 @@
       const lyrics = document.getElementById('lyricsTextarea').value.trim();
       const customTitle = document.getElementById('tagTitle').value.trim();
       const customArtist = document.getElementById('tagArtist').value.trim();
+      const customAlbum = document.getElementById('tagAlbum').value.trim();
 
       const statusBox = document.getElementById('conversionStatusBox');
       const statusText = document.getElementById('conversionStatusText');
@@ -1432,7 +1732,7 @@
       statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
       try {
-        const resp = await fetch(engineUrl('/api/convert'), {
+        const resp = await authFetch(engineUrl('/api/convert'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -1441,7 +1741,8 @@
             mode,
             custom_lyrics: lyrics || null,
             custom_title: customTitle || null,
-            custom_artist: customArtist || null
+            custom_artist: customArtist || null,
+            custom_album: customAlbum || null
           })
         });
         const data = await resp.json().catch(() => ({}));
@@ -1470,7 +1771,7 @@
 
       pollInterval = setInterval(async () => {
         try {
-          const resp = await fetch(engineUrl(`/api/status/${jobId}`));
+          const resp = await authFetch(engineUrl(`/api/status/${jobId}`));
           if (!resp.ok) return;
           const job = await resp.json();
 
@@ -1491,7 +1792,7 @@
             const sizePart = job.size_bytes ? ` (${formatMB(job.size_bytes)})` : '';
             readyFileName.textContent = `${job.file || downloadRel}${sizePart}`;
             readyFolderInfo.textContent = job.artist_folder
-              ? `Biblioteca / ${job.artist_folder} / ${job.song_folder}`
+              ? `Biblioteca / ${job.artist_folder} / ${job.album_folder || job.song_folder}`
               : 'Descarga directa desde servidor web';
 
             if (resolvedCover) {
@@ -1533,7 +1834,7 @@
     function openReadyInLibrary() {
       if (!lastReadyJob) return;
       selectedArtistFolder = lastReadyJob.artist_folder;
-      selectedSongFolder = lastReadyJob.song_folder;
+      selectedAlbumFolder = lastReadyJob.album_folder || null;
       switchView('library');
     }
 
@@ -1542,7 +1843,7 @@
       await revealPath(lastReadyJob.rel_path);
     }
 
-    /* ==================== MI BIBLIOTECA (GESTOR DE CARPETAS) ==================== */
+    /* ==================== MI BIBLIOTECA (ARTISTA > ÁLBUM > CANCIONES) ==================== */
 
     async function loadLibrary() {
       if (engineMode !== 'studio') {
@@ -1556,35 +1857,39 @@
       }
 
       try {
-        const resp = await fetch(engineUrl('/api/library'));
+        const resp = await authFetch(engineUrl('/api/library'));
         if (!resp.ok) return;
         const raw = await resp.json();
         (raw.artists || []).forEach(a => {
           if (a.photo_url) a.photo_url = engineUrl(a.photo_url);
           a.cover_previews = (a.cover_previews || []).map(u => engineUrl(u));
-          (a.songs || []).forEach(s => {
-            if (s.cover_url) s.cover_url = engineUrl(s.cover_url);
-            (s.tracks || []).forEach(t => {
-              if (t.cover_url) t.cover_url = engineUrl(t.cover_url);
+          (a.albums || []).forEach(alb => {
+            if (alb.cover_url) alb.cover_url = engineUrl(alb.cover_url);
+            if (alb.animated_cover_url) alb.animated_cover_url = engineUrl(alb.animated_cover_url);
+            (alb.songs || []).forEach(s => {
+              (s.tracks || []).forEach(t => {
+                if (t.cover_url) t.cover_url = engineUrl(t.cover_url);
+                if (t.animated_cover_url) t.animated_cover_url = engineUrl(t.animated_cover_url);
+              });
             });
           });
         });
         libraryData = raw;
 
-        const stats = libraryData.stats || { artists: 0, songs: 0, tracks: 0, total_bytes: 0 };
+        const stats = libraryData.stats || { artists: 0, albums: 0, songs: 0, tracks: 0, total_bytes: 0 };
         document.getElementById('libraryCountBadge').textContent = stats.tracks;
         const mobBadge = document.getElementById('libraryCountBadgeMobile');
         if (mobBadge) mobBadge.textContent = stats.tracks;
         document.getElementById('libraryStatsPill').textContent =
-          `${stats.artists} ${stats.artists === 1 ? 'artista' : 'artistas'} · ${stats.songs} ${stats.songs === 1 ? 'canción' : 'canciones'} · ${stats.tracks} pistas · ${formatMB(stats.total_bytes)}`;
+          `${stats.artists} ${stats.artists === 1 ? 'artista' : 'artistas'} · ${stats.albums} ${stats.albums === 1 ? 'álbum' : 'álbumes'} · ${stats.songs} canciones · ${formatMB(stats.total_bytes)}`;
 
         if (selectedArtistFolder) {
           const a = (libraryData.artists || []).find(x => x.folder === selectedArtistFolder);
           if (!a) {
             selectedArtistFolder = null;
-            selectedSongFolder = null;
-          } else if (selectedSongFolder && !(a.songs || []).find(s => s.folder === selectedSongFolder)) {
-            selectedSongFolder = null;
+            selectedAlbumFolder = null;
+          } else if (selectedAlbumFolder && !(a.albums || []).find(alb => alb.folder === selectedAlbumFolder)) {
+            selectedAlbumFolder = null;
           }
         }
         renderLibraryView();
@@ -1593,9 +1898,9 @@
       }
     }
 
-    function navigateLibrary(artistFolder = null, songFolder = null) {
+    function navigateLibrary(artistFolder = null, albumFolder = null) {
       selectedArtistFolder = artistFolder;
-      selectedSongFolder = songFolder;
+      selectedAlbumFolder = albumFolder;
       document.getElementById('librarySearchInput').value = '';
       renderLibraryView();
     }
@@ -1629,18 +1934,19 @@
       const artistObj = selectedArtistFolder
         ? (libraryData?.artists || []).find(a => a.folder === selectedArtistFolder)
         : null;
-      const songObj = artistObj && selectedSongFolder
-        ? (artistObj.songs || []).find(s => s.folder === selectedSongFolder)
+      const albumObj = artistObj && selectedAlbumFolder
+        ? (artistObj.albums || []).find(alb => alb.folder === selectedAlbumFolder)
         : null;
 
       addCrumb('Biblioteca', 'home', () => navigateLibrary(null, null), !artistObj);
       if (artistObj) {
         addSep();
-        addCrumb(artistObj.name, 'folder', () => navigateLibrary(artistObj.folder, null), !songObj);
+        addCrumb(artistObj.name, 'folder', () => navigateLibrary(artistObj.folder, null), !albumObj);
       }
-      if (songObj) {
+      if (albumObj) {
         addSep();
-        addCrumb(songObj.title, 'album', null, true);
+        const albLabel = albumObj.year ? `${albumObj.name} (${albumObj.year})` : albumObj.name;
+        addCrumb(albLabel, 'album', null, true);
       }
     }
 
@@ -1657,7 +1963,7 @@
             </div>
             <p class="font-display text-base font-bold">Conecta tu motor local para ver Mi Biblioteca</p>
             <p class="text-xs leading-relaxed" style="color: var(--md-sys-color-on-surface-variant);">
-              Tus carpetas de artistas, carátulas HD y pistas separadas con Demucs viven en tu equipo. Abre <strong>Iniciar OmniVision.command</strong> y pulsa Detectar para explorarlas y reproducirlas desde la web.
+              Tus carpetas de artistas, álbumes con carátula HD y pistas separadas con Demucs viven en tu equipo. Abre <strong>Iniciar OmniVision.command</strong> y pulsa Detectar para explorarlas y reproducirlas desde la web.
             </p>
             <div class="flex items-center justify-center gap-2 pt-1">
               <button onclick="resetEngineAuto()" class="m3-btn-filled h-9 px-4 text-xs inline-flex items-center gap-1.5">
@@ -1678,7 +1984,7 @@
               <span class="msr msr-xl msr-fill">create_new_folder</span>
             </div>
             <p class="font-display text-base font-bold">Tu Biblioteca todavía está vacía</p>
-            <p class="text-xs" style="color: var(--md-sys-color-on-surface-variant);">Carga una canción arriba para que se ordene automáticamente en carpetas por Artista y Canción.</p>
+            <p class="text-xs" style="color: var(--md-sys-color-on-surface-variant);">Carga una canción arriba para ordenarla automáticamente por Artista y Álbum con su carátula.</p>
           </div>`;
         return;
       }
@@ -1692,11 +1998,11 @@
       const artistObj = selectedArtistFolder
         ? libraryData.artists.find(a => a.folder === selectedArtistFolder)
         : null;
-      const songObj = artistObj && selectedSongFolder
-        ? artistObj.songs.find(s => s.folder === selectedSongFolder)
+      const albumObj = artistObj && selectedAlbumFolder
+        ? artistObj.albums.find(alb => alb.folder === selectedAlbumFolder)
         : null;
 
-      if (songObj) renderSongDetail(container, artistObj, songObj);
+      if (albumObj) renderAlbumDetail(container, artistObj, albumObj);
       else if (artistObj) renderArtistDetail(container, artistObj);
       else renderArtistsRoot(container, libraryData.artists);
     }
@@ -1718,14 +2024,14 @@
           meta.className = 'min-w-0';
           meta.innerHTML = `<div class="font-display text-sm font-bold truncate"></div><div class="text-xs" style="color: var(--md-sys-color-on-surface-variant);"></div>`;
           meta.children[0].textContent = artist.name;
-          meta.children[1].textContent = `${artist.song_count} ${artist.song_count === 1 ? 'canción' : 'canciones'} · ${artist.track_count} pistas · ${formatMB(artist.total_bytes)}`;
+          meta.children[1].textContent = `${artist.album_count} ${artist.album_count === 1 ? 'álbum' : 'álbumes'} · ${artist.song_count} canciones · ${formatMB(artist.total_bytes)}`;
           left.appendChild(meta);
 
           const right = document.createElement('div');
           right.className = 'flex items-center gap-1 shrink-0';
-          right.appendChild(createM3IconBtn('auto_awesome', 'Actualizar foto y carátulas', (e) => {
+          right.appendChild(createM3IconBtn('add_a_photo', 'Subir foto propia', (e) => {
             e.stopPropagation();
-            refreshFolderArtwork(artist.folder, null, e.currentTarget);
+            pickCustomArtwork(artist.folder, null);
           }));
           right.appendChild(createM3IconBtn('folder_open', 'Abrir carpeta', (e) => {
             e.stopPropagation();
@@ -1770,7 +2076,7 @@
         folderChip.className = 'absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold';
         folderChip.style.backgroundColor = 'var(--md-sys-color-tertiary-container)';
         folderChip.style.color = 'var(--md-sys-color-on-tertiary-container)';
-        folderChip.innerHTML = `<span class="msr msr-sm msr-fill">folder</span><span>${artist.song_count} ${artist.song_count === 1 ? 'canción' : 'canciones'}</span>`;
+        folderChip.innerHTML = `<span class="msr msr-sm msr-fill">album</span><span>${artist.album_count} ${artist.album_count === 1 ? 'álbum' : 'álbumes'}</span>`;
         media.appendChild(folderChip);
 
         const topBtns = document.createElement('div');
@@ -1787,15 +2093,15 @@
         artBtn.innerHTML = '<span class="msr msr-sm">auto_awesome</span>';
         artBtn.onclick = (e) => { e.stopPropagation(); refreshFolderArtwork(artist.folder, null, artBtn); };
 
-        const finderBtn = document.createElement('button');
-        finderBtn.className = 'w-8 h-8 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center backdrop-blur-sm transition-colors';
-        finderBtn.title = 'Abrir carpeta';
-        finderBtn.innerHTML = '<span class="msr msr-sm">folder_open</span>';
-        finderBtn.onclick = (e) => { e.stopPropagation(); revealPath(artist.folder); };
+        const folderBtn = document.createElement('button');
+        folderBtn.className = 'w-8 h-8 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center backdrop-blur-sm transition-colors';
+        folderBtn.title = 'Abrir carpeta';
+        folderBtn.innerHTML = '<span class="msr msr-sm">folder_open</span>';
+        folderBtn.onclick = (e) => { e.stopPropagation(); revealPath(artist.folder); };
 
         topBtns.appendChild(uploadBtn);
         topBtns.appendChild(artBtn);
-        topBtns.appendChild(finderBtn);
+        topBtns.appendChild(folderBtn);
         media.appendChild(topBtns);
 
         const overlayText = document.createElement('div');
@@ -1805,7 +2111,7 @@
         h4.textContent = artist.name;
         const sub = document.createElement('div');
         sub.className = 'text-xs text-white/85';
-        sub.textContent = `${artist.track_count} pistas · ${formatMB(artist.total_bytes)}`;
+        sub.textContent = `${artist.song_count} canciones · ${artist.track_count} pistas · ${formatMB(artist.total_bytes)}`;
         overlayText.appendChild(h4);
         overlayText.appendChild(sub);
         media.appendChild(overlayText);
@@ -1827,7 +2133,7 @@
         const openLabel = document.createElement('span');
         openLabel.className = 'inline-flex items-center gap-1 text-xs font-semibold';
         openLabel.style.color = 'var(--md-sys-color-primary)';
-        openLabel.innerHTML = '<span>Abrir carpeta</span><span class="msr msr-sm">chevron_right</span>';
+        openLabel.innerHTML = '<span>Ver álbumes</span><span class="msr msr-sm">chevron_right</span>';
 
         footer.appendChild(stack);
         footer.appendChild(openLabel);
@@ -1851,12 +2157,12 @@
       info.className = 'min-w-0';
       info.innerHTML = `
         <div class="text-[11px] font-bold uppercase tracking-wider flex items-center gap-1" style="color: var(--md-sys-color-tertiary);">
-          <span class="msr msr-sm msr-fill">folder</span> Carpeta de Artista
+          <span class="msr msr-sm msr-fill">folder</span> Discografía de Artista
         </div>
         <h4 class="font-display text-xl font-bold truncate"></h4>
         <p class="text-xs" style="color: var(--md-sys-color-on-surface-variant);"></p>`;
       info.querySelector('h4').textContent = artist.name;
-      info.querySelector('p').textContent = `${artist.song_count} ${artist.song_count === 1 ? 'canción' : 'canciones'} · ${artist.track_count} pistas · ${formatMB(artist.total_bytes)}`;
+      info.querySelector('p').textContent = `${artist.album_count} ${artist.album_count === 1 ? 'álbum' : 'álbumes'} · ${artist.song_count} canciones · ${artist.track_count} pistas · ${formatMB(artist.total_bytes)}`;
       left.appendChild(info);
 
       const right = document.createElement('div');
@@ -1874,53 +2180,57 @@
 
       const artBtn = document.createElement('button');
       artBtn.className = 'm3-btn-primary-tonal h-9 px-4 text-xs inline-flex items-center gap-1.5';
-      artBtn.innerHTML = '<span class="msr msr-sm">auto_awesome</span><span>Buscar arte</span>';
+      artBtn.innerHTML = '<span class="msr msr-sm">auto_awesome</span><span>Buscar foto</span>';
       artBtn.onclick = () => refreshFolderArtwork(artist.folder, null, artBtn);
 
-      const finderBtn = document.createElement('button');
-      finderBtn.className = 'm3-btn-outlined h-9 px-3.5 text-xs inline-flex items-center gap-1.5';
-      finderBtn.innerHTML = '<span class="msr msr-sm">folder_open</span><span>Carpeta</span>';
-      finderBtn.onclick = () => revealPath(artist.folder);
+      const folderBtn = document.createElement('button');
+      folderBtn.className = 'm3-btn-outlined h-9 px-3.5 text-xs inline-flex items-center gap-1.5';
+      folderBtn.innerHTML = '<span class="msr msr-sm">folder_open</span><span>Carpeta</span>';
+      folderBtn.onclick = () => revealPath(artist.folder);
 
       right.appendChild(backBtn);
       right.appendChild(uploadArtBtn);
       right.appendChild(artBtn);
-      right.appendChild(finderBtn);
+      right.appendChild(folderBtn);
 
       banner.appendChild(left);
       banner.appendChild(right);
       container.appendChild(banner);
 
+      // Albums Grid / List
       const grid = document.createElement('div');
       grid.className = libraryLayout === 'list'
         ? 'space-y-2.5'
         : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5';
 
-      artist.songs.forEach(song => {
-        const firstAudio = song.tracks.find(t => t.track_type === 'guitar_backing' && t.is_audio) || song.tracks.find(t => t.is_audio);
+      (artist.albums || []).forEach(album => {
+        const allAudio = [];
+        (album.songs || []).forEach(s => (s.tracks || []).forEach(t => { if (t.is_audio) allAudio.push(t); }));
+        const firstAudio = allAudio.find(t => t.track_type === 'guitar_backing') || allAudio[0];
 
         if (libraryLayout === 'list') {
           const row = document.createElement('div');
           row.className = 'm3-card m3-card-interactive p-3.5 flex items-center justify-between gap-3 cursor-pointer';
           row.style.borderRadius = '20px';
-          row.onclick = () => navigateLibrary(artist.folder, song.folder);
+          row.onclick = () => navigateLibrary(artist.folder, album.folder);
 
           const l = document.createElement('div');
           l.className = 'flex items-center gap-3.5 min-w-0';
-          l.appendChild(createAvatarBox(song.cover_url || artist.photo_url, 'w-12 h-12 rounded-2xl', 'album'));
+          l.appendChild(createAvatarBox(album.cover_url || artist.photo_url, 'w-14 h-14 rounded-2xl', 'album', album.animated_cover_url));
           const meta = document.createElement('div');
           meta.className = 'min-w-0';
           meta.innerHTML = `<div class="font-display text-sm font-bold truncate"></div><div class="text-xs" style="color: var(--md-sys-color-on-surface-variant);"></div>`;
-          meta.children[0].textContent = song.title;
-          meta.children[1].textContent = `${song.track_count} pistas · ${formatMB(song.total_bytes)}`;
+          meta.children[0].textContent = album.year ? `${album.name} (${album.year})` : album.name;
+          meta.children[1].textContent = `${album.song_count} ${album.song_count === 1 ? 'canción' : 'canciones'} · ${album.track_count} pistas · ${formatMB(album.total_bytes)}`;
           l.appendChild(meta);
 
           const r = document.createElement('div');
           r.className = 'flex items-center gap-1 shrink-0';
           if (firstAudio) {
-            r.appendChild(createM3IconBtn('play_arrow', 'Reproducir pista', (e) => { e.stopPropagation(); playTrack(firstAudio); }));
+            r.appendChild(createM3IconBtn('play_arrow', 'Reproducir pista del álbum', (e) => { e.stopPropagation(); playTrack(firstAudio); }));
           }
-          r.appendChild(createM3IconBtn('folder_open', 'Abrir carpeta', (e) => { e.stopPropagation(); revealPath(song.rel_dir); }));
+          r.appendChild(createM3IconBtn('add_a_photo', 'Subir carátula del álbum', (e) => { e.stopPropagation(); pickCustomArtwork(artist.folder, album.folder); }));
+          r.appendChild(createM3IconBtn('folder_open', 'Abrir carpeta del álbum', (e) => { e.stopPropagation(); revealPath(album.rel_dir); }));
           row.appendChild(l);
           row.appendChild(r);
           grid.appendChild(row);
@@ -1929,31 +2239,64 @@
 
         const card = document.createElement('div');
         card.className = 'm3-card m3-card-interactive p-3.5 cursor-pointer group flex flex-col gap-3';
-        card.onclick = () => navigateLibrary(artist.folder, song.folder);
+        card.onclick = () => navigateLibrary(artist.folder, album.folder);
 
         const coverWrap = document.createElement('div');
         coverWrap.className = 'relative aspect-square rounded-[20px] overflow-hidden';
         coverWrap.style.backgroundColor = 'var(--md-sys-color-surface-container-highest)';
-        const coverSrc = song.cover_url || artist.photo_url;
-        if (coverSrc) {
+        const coverSrc = album.cover_url || artist.photo_url;
+        if (album.animated_cover_url) {
+          const vid = document.createElement('video');
+          vid.src = album.animated_cover_url;
+          if (coverSrc) vid.poster = coverSrc;
+          vid.autoplay = true;
+          vid.loop = true;
+          vid.muted = true;
+          vid.playsInline = true;
+          vid.setAttribute('muted', '');
+          vid.setAttribute('playsinline', '');
+          vid.className = 'w-full h-full object-cover';
+          coverWrap.appendChild(vid);
+        } else if (coverSrc) {
           const img = document.createElement('img');
           img.src = coverSrc;
-          img.alt = song.title;
+          img.alt = album.name;
           img.className = 'w-full h-full object-cover transition-transform duration-500 group-hover:scale-105';
           coverWrap.appendChild(img);
         } else {
           coverWrap.innerHTML = '<div class="w-full h-full flex items-center justify-center"><span class="msr msr-fill" style="font-size:48px;">album</span></div>';
         }
 
-        const countPill = document.createElement('span');
-        countPill.className = 'absolute top-2.5 left-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-sm text-white text-[11px] font-semibold';
-        countPill.innerHTML = `<span class="msr msr-sm">album</span><span>${song.track_count} ${song.track_count === 1 ? 'pista' : 'pistas'}</span>`;
-        coverWrap.appendChild(countPill);
+        const topLeft = document.createElement('div');
+        topLeft.className = 'absolute top-2.5 left-2.5 flex items-center gap-1.5';
+        if (album.year) {
+          const yr = document.createElement('span');
+          yr.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold';
+          yr.style.backgroundColor = 'var(--md-sys-color-tertiary-container)';
+          yr.style.color = 'var(--md-sys-color-on-tertiary-container)';
+          yr.textContent = String(album.year);
+          topLeft.appendChild(yr);
+        }
+        const cnt = document.createElement('span');
+        cnt.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-sm text-white text-[11px] font-semibold';
+        cnt.innerHTML = `<span class="msr msr-sm">queue_music</span><span>${album.song_count} ${album.song_count === 1 ? 'canción' : 'canciones'}</span>`;
+        topLeft.appendChild(cnt);
+        coverWrap.appendChild(topLeft);
+
+        const topRight = document.createElement('div');
+        topRight.className = 'absolute top-2.5 right-2.5 flex items-center gap-1';
+        const upBtn = document.createElement('button');
+        upBtn.className = 'w-8 h-8 rounded-full bg-black/55 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-sm transition-colors';
+        upBtn.title = 'Cambiar carátula del álbum';
+        upBtn.innerHTML = '<span class="msr msr-sm">add_a_photo</span>';
+        upBtn.onclick = (e) => { e.stopPropagation(); pickCustomArtwork(artist.folder, album.folder); };
+        topRight.appendChild(upBtn);
+        coverWrap.appendChild(topRight);
 
         if (firstAudio) {
           const fab = document.createElement('button');
           fab.className = 'm3-fab absolute bottom-3 right-3';
-          fab.title = `Reproducir ${firstAudio.track_label}`;
+          fab.title = `Reproducir ${firstAudio.song_title}`;
           fab.innerHTML = '<span class="msr msr-fill msr-lg">play_arrow</span>';
           fab.onclick = (e) => { e.stopPropagation(); playTrack(firstAudio); };
           coverWrap.appendChild(fab);
@@ -1963,20 +2306,35 @@
 
         const body = document.createElement('div');
         body.className = 'px-1 space-y-2';
+        const headerLine = document.createElement('div');
+        headerLine.className = 'flex items-baseline justify-between gap-2';
         const titleEl = document.createElement('h5');
         titleEl.className = 'font-display text-base font-bold truncate';
-        titleEl.textContent = song.title;
-        body.appendChild(titleEl);
+        titleEl.textContent = album.name;
+        const sizeEl = document.createElement('span');
+        sizeEl.className = 'text-[11px] shrink-0';
+        sizeEl.style.color = 'var(--md-sys-color-on-surface-variant)';
+        sizeEl.textContent = `${album.track_count} ${album.track_count === 1 ? 'pista' : 'pistas'}`;
+        headerLine.appendChild(titleEl);
+        headerLine.appendChild(sizeEl);
+        body.appendChild(headerLine);
+
+        // Preview song titles inside album card
+        const songPreview = document.createElement('div');
+        songPreview.className = 'text-xs truncate';
+        songPreview.style.color = 'var(--md-sys-color-on-surface-variant)';
+        songPreview.textContent = (album.songs || []).map(s => s.title).join(' · ');
+        body.appendChild(songPreview);
 
         const chips = document.createElement('div');
         chips.className = 'flex items-center gap-1.5 flex-wrap';
-        (song.modes || []).forEach(m => {
+        (album.modes || []).forEach(m => {
           const info = TRACK_TYPE_META[m] || TRACK_TYPE_META.original;
           const chip = document.createElement('span');
-          chip.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-semibold';
+          chip.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-semibold';
           chip.style.backgroundColor = info.bgVar;
           chip.style.color = info.fgVar;
-          chip.innerHTML = `<span class="msr msr-fill" style="font-size:14px;">${info.icon}</span><span>${info.badge}</span>`;
+          chip.innerHTML = `<span class="msr msr-fill" style="font-size:13px;">${info.icon}</span><span>${info.badge}</span>`;
           chips.appendChild(chip);
         });
         body.appendChild(chips);
@@ -1988,23 +2346,31 @@
       container.appendChild(grid);
     }
 
-    function renderSongDetail(container, artist, song) {
+    function renderAlbumDetail(container, artist, album) {
+      // Big Album Hero Header
       const header = document.createElement('div');
-      header.className = 'mb-5 p-4 md:p-5 rounded-[24px] flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+      header.className = 'mb-6 p-5 rounded-[24px] flex flex-col sm:flex-row sm:items-center justify-between gap-4';
       header.style.backgroundColor = 'var(--md-sys-color-surface-container-high)';
 
       const left = document.createElement('div');
       left.className = 'flex items-center gap-4 min-w-0';
-      left.appendChild(createAvatarBox(song.cover_url || artist.photo_url, 'w-20 h-20 rounded-2xl', 'album'));
+      left.appendChild(createAvatarBox(album.cover_url || artist.photo_url, 'w-28 h-28 rounded-2xl shadow-md', 'album', album.animated_cover_url));
       const meta = document.createElement('div');
-      meta.className = 'min-w-0 space-y-0.5';
-      meta.innerHTML = `
-        <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--md-sys-color-primary);"></div>
-        <h4 class="font-display text-2xl font-bold truncate"></h4>
-        <p class="text-xs" style="color: var(--md-sys-color-on-surface-variant);"></p>`;
-      meta.children[0].textContent = artist.name;
-      meta.children[1].textContent = song.title;
-      meta.children[2].textContent = `${song.track_count} ${song.track_count === 1 ? 'pista guardada' : 'pistas guardadas'} · ${formatMB(song.total_bytes)}`;
+      meta.className = 'min-w-0 space-y-1';
+      const subArtist = document.createElement('div');
+      subArtist.className = 'text-xs font-bold uppercase tracking-wider flex items-center gap-2';
+      subArtist.style.color = 'var(--md-sys-color-primary)';
+      subArtist.textContent = album.year ? `${artist.name} · ${album.year}` : artist.name;
+      const albTitle = document.createElement('h4');
+      albTitle.className = 'font-display text-2xl font-bold truncate';
+      albTitle.textContent = album.name;
+      const albStats = document.createElement('p');
+      albStats.className = 'text-xs';
+      albStats.style.color = 'var(--md-sys-color-on-surface-variant)';
+      albStats.textContent = `${album.song_count} ${album.song_count === 1 ? 'canción' : 'canciones'} · ${album.track_count} ${album.track_count === 1 ? 'pista' : 'pistas'} · ${formatMB(album.total_bytes)}`;
+      meta.appendChild(subArtist);
+      meta.appendChild(albTitle);
+      meta.appendChild(albStats);
       left.appendChild(meta);
 
       const right = document.createElement('div');
@@ -2017,41 +2383,76 @@
       const uploadCoverBtn = document.createElement('button');
       uploadCoverBtn.className = 'm3-btn-tonal h-9 px-4 text-xs inline-flex items-center gap-1.5';
       uploadCoverBtn.innerHTML = '<span class="msr msr-sm">add_a_photo</span><span>Subir carátula</span>';
-      uploadCoverBtn.onclick = () => pickCustomArtwork(artist.folder, song.folder);
+      uploadCoverBtn.onclick = () => pickCustomArtwork(artist.folder, album.folder);
 
       const artBtn = document.createElement('button');
       artBtn.className = 'm3-btn-primary-tonal h-9 px-4 text-xs inline-flex items-center gap-1.5';
       artBtn.innerHTML = '<span class="msr msr-sm">auto_awesome</span><span>Buscar carátula</span>';
-      artBtn.onclick = () => refreshFolderArtwork(artist.folder, song.folder, artBtn);
+      artBtn.onclick = () => refreshFolderArtwork(artist.folder, album.folder, artBtn);
 
-      const finderBtn = document.createElement('button');
-      finderBtn.className = 'm3-btn-outlined h-9 px-3.5 text-xs inline-flex items-center gap-1.5';
-      finderBtn.innerHTML = '<span class="msr msr-sm">folder_open</span><span>Carpeta</span>';
-      finderBtn.onclick = () => revealPath(song.rel_dir);
+      const folderBtn = document.createElement('button');
+      folderBtn.className = 'm3-btn-outlined h-9 px-3.5 text-xs inline-flex items-center gap-1.5';
+      folderBtn.innerHTML = '<span class="msr msr-sm">folder_open</span><span>Carpeta</span>';
+      folderBtn.onclick = () => revealPath(album.rel_dir);
 
       right.appendChild(backBtn);
       right.appendChild(uploadCoverBtn);
       right.appendChild(artBtn);
-      right.appendChild(finderBtn);
+      right.appendChild(folderBtn);
 
       header.appendChild(left);
       header.appendChild(right);
       container.appendChild(header);
 
-      const list = document.createElement('div');
-      list.className = 'space-y-2.5';
-      song.tracks.forEach(track => list.appendChild(createTrackRow(track)));
-      container.appendChild(list);
+      // Songs grouped inside Album
+      const songsWrap = document.createElement('div');
+      songsWrap.className = 'space-y-5';
+
+      (album.songs || []).forEach((song, idx) => {
+        const group = document.createElement('div');
+        group.className = 'space-y-2.5';
+
+        const songHead = document.createElement('div');
+        songHead.className = 'flex items-center justify-between gap-2 px-1';
+        const sLeft = document.createElement('div');
+        sLeft.className = 'flex items-center gap-2.5 min-w-0';
+        const num = document.createElement('span');
+        num.className = 'w-7 h-7 rounded-lg font-mono text-xs font-bold flex items-center justify-center shrink-0';
+        num.style.backgroundColor = 'var(--md-sys-color-primary-container)';
+        num.style.color = 'var(--md-sys-color-on-primary-container)';
+        num.textContent = String(idx + 1).padStart(2, '0');
+        const stitle = document.createElement('h5');
+        stitle.className = 'font-display text-base font-bold truncate';
+        stitle.textContent = song.title;
+        sLeft.appendChild(num);
+        sLeft.appendChild(stitle);
+
+        const sBtn = createM3IconBtn('folder_open', `Abrir carpeta de ${song.title}`, () => revealPath(song.rel_dir));
+        songHead.appendChild(sLeft);
+        songHead.appendChild(sBtn);
+        group.appendChild(songHead);
+
+        const list = document.createElement('div');
+        list.className = 'space-y-2';
+        (song.tracks || []).forEach(track => list.appendChild(createTrackRow(track)));
+        group.appendChild(list);
+
+        songsWrap.appendChild(group);
+      });
+
+      container.appendChild(songsWrap);
       updateRowPlayIcons();
     }
 
     function renderSearchResults(container, query) {
       const matches = [];
       (libraryData.artists || []).forEach(artist => {
-        (artist.songs || []).forEach(song => {
-          (song.tracks || []).forEach(track => {
-            const hay = `${artist.name} ${song.title} ${track.name} ${track.track_label}`.toLowerCase();
-            if (hay.includes(query)) matches.push(track);
+        (artist.albums || []).forEach(album => {
+          (album.songs || []).forEach(song => {
+            (song.tracks || []).forEach(track => {
+              const hay = `${artist.name} ${album.name} ${song.title} ${track.name} ${track.track_label}`.toLowerCase();
+              if (hay.includes(query)) matches.push(track);
+            });
           });
         });
       });
@@ -2146,12 +2547,12 @@
       dl.innerHTML = '<span class="msr msr-sm">download</span><span class="hidden md:inline">Bajar</span>';
       dl.title = 'Descargar archivo';
 
-      const finder = createM3IconBtn('folder_open', 'Mostrar en carpeta', () => revealPath(track.rel_path));
+      const folderBtn = createM3IconBtn('folder_open', 'Mostrar en carpeta', () => revealPath(track.rel_path));
       const del = createM3IconBtn('delete', 'Eliminar pista', () => deleteTrack(track.rel_path));
       del.style.color = 'var(--md-sys-color-error)';
 
       actions.appendChild(dl);
-      actions.appendChild(finder);
+      actions.appendChild(folderBtn);
       actions.appendChild(del);
 
       row.appendChild(left);
@@ -2159,12 +2560,22 @@
       return row;
     }
 
-    function createAvatarBox(imgUrl, sizeCls, fallbackIcon) {
+    function createAvatarBox(imgUrl, sizeCls, fallbackIcon, animatedUrl = null) {
       const box = document.createElement('div');
       box.className = `${sizeCls} overflow-hidden flex items-center justify-center shrink-0`;
       box.style.backgroundColor = 'var(--md-sys-color-surface-container-highest)';
       box.style.color = 'var(--md-sys-color-on-surface-variant)';
-      if (imgUrl) {
+      if (animatedUrl) {
+        const vid = document.createElement('video');
+        vid.src = animatedUrl;
+        if (imgUrl) vid.poster = imgUrl;
+        vid.autoplay = true;
+        vid.loop = true;
+        vid.muted = true;
+        vid.playsInline = true;
+        vid.className = 'w-full h-full object-cover';
+        box.appendChild(vid);
+      } else if (imgUrl) {
         const img = document.createElement('img');
         img.src = imgUrl;
         img.className = 'w-full h-full object-cover';
@@ -2188,9 +2599,9 @@
 
     let pendingArtTarget = null;
 
-    function pickCustomArtwork(artistFolder, songFolder) {
+    function pickCustomArtwork(artistFolder, albumFolder) {
       if (engineMode !== 'studio') return;
-      pendingArtTarget = { artist_folder: artistFolder, song_folder: songFolder };
+      pendingArtTarget = { artist_folder: artistFolder, album_folder: albumFolder };
       const input = document.getElementById('customArtFileInput');
       input.value = '';
       input.click();
@@ -2202,12 +2613,12 @@
       const reader = new FileReader();
       reader.onload = async () => {
         try {
-          const resp = await fetch(engineUrl('/api/library/upload-art'), {
+          const resp = await authFetch(engineUrl('/api/library/upload-art'), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               artist_folder: pendingArtTarget.artist_folder,
-              song_folder: pendingArtTarget.song_folder,
+              album_folder: pendingArtTarget.album_folder,
               image_data_url: reader.result
             })
           });
@@ -2226,7 +2637,7 @@
       reader.readAsDataURL(file);
     }
 
-    async function refreshFolderArtwork(artistFolder, songFolder, btnEl) {
+    async function refreshFolderArtwork(artistFolder, albumFolder, btnEl) {
       if (engineMode !== 'studio') return;
       const origHtml = btnEl ? btnEl.innerHTML : null;
       if (btnEl) {
@@ -2234,10 +2645,10 @@
         btnEl.innerHTML = '<span class="msr msr-sm m3-spin">progress_activity</span>';
       }
       try {
-        await fetch(engineUrl('/api/library/refresh-art'), {
+        await authFetch(engineUrl('/api/library/refresh-art'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ artist_folder: artistFolder, song_folder: songFolder })
+          body: JSON.stringify({ artist_folder: artistFolder, album_folder: albumFolder })
         });
         await loadLibrary();
       } finally {
@@ -2250,7 +2661,7 @@
 
     async function revealPath(relPath) {
       if (engineMode !== 'studio') return;
-      await fetch(engineUrl(`/api/reveal/${encodePath(relPath)}`), { method: 'POST' });
+      await authFetch(engineUrl(`/api/reveal/${encodePath(relPath)}`), { method: 'POST' });
     }
 
     async function openDownloadsFolder() {
@@ -2258,13 +2669,13 @@
         toggleEngineDialog();
         return;
       }
-      await fetch(engineUrl('/api/open-folder'), { method: 'POST' });
+      await authFetch(engineUrl('/api/open-folder'), { method: 'POST' });
     }
 
     async function deleteTrack(relPath) {
       if (engineMode !== 'studio') return;
       if (activePlayingRelPath === relPath) closeDockedPlayer();
-      await fetch(engineUrl(`/api/files/${encodePath(relPath)}`), { method: 'DELETE' });
+      await authFetch(engineUrl(`/api/files/${encodePath(relPath)}`), { method: 'DELETE' });
       await loadLibrary();
     }
 
@@ -2287,13 +2698,27 @@
       document.getElementById('dockedTrackSubtitle').textContent =
         track.artist ? `${track.artist} · ${track.song_title || ''}` : 'Reproductor de práctica';
 
+      const coverVid = document.getElementById('dockedCoverVideo');
       const coverImg = document.getElementById('dockedCoverImg');
       const coverIcon = document.getElementById('dockedCoverIcon');
-      if (track.cover_url) {
+      if (track.animated_cover_url) {
+        coverVid.src = track.animated_cover_url;
+        if (track.cover_url) coverVid.poster = track.cover_url;
+        coverVid.classList.remove('hidden');
+        coverVid.play().catch(() => {});
+        coverImg.classList.add('hidden');
+        coverIcon.classList.add('hidden');
+      } else if (track.cover_url) {
+        coverVid.pause();
+        coverVid.src = '';
+        coverVid.classList.add('hidden');
         coverImg.src = track.cover_url;
         coverImg.classList.remove('hidden');
         coverIcon.classList.add('hidden');
       } else {
+        coverVid.pause();
+        coverVid.src = '';
+        coverVid.classList.add('hidden');
         coverImg.classList.add('hidden');
         coverIcon.classList.remove('hidden');
       }
@@ -2374,7 +2799,10 @@
     document.addEventListener('DOMContentLoaded', async () => {
       initTheme();
       await detectEngine();
-      loadLibrary();
+      const ok = await checkAuthSession();
+      if (ok) {
+        loadLibrary();
+      }
       document.getElementById('urlInput').addEventListener('keydown', e => {
         if (e.key === 'Enter') fetchVideoInfo();
       });

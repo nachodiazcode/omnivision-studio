@@ -14,7 +14,7 @@ if curl -fsS "${URL}/api/health" >/dev/null 2>&1; then
   exit 0
 fi
 
-echo "Iniciando OmniVision Studio en ${URL} (GPU Apple Silicon)..."
+echo "Iniciando OmniVision Studio en ${URL}..."
 echo "Deja esta ventana abierta mientras usas la app (Ctrl+C para cerrar)."
 
 # Open browser automatically once the server responds

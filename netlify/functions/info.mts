@@ -181,6 +181,42 @@ async function scrapeWatchMetadata(canonicalUrl: string): Promise<{ durationSeco
   }
 }
 
+async function fetchAlbumMeta(artist: string, title: string): Promise<{ album: string; year: number | null; coverUrl: string | null }> {
+  const compWords = ["grandes exitos", "greatest hits", "best of", "lo mejor", "esenciales", "antologia", "unplugged", "en vivo", "live", "hits", "collection", "essentials", "exitos", "acustico", "box set", "recopilacion", "viajando", "tributo", "karaoke"];
+  const an = normKey(artist);
+  const tn = normKey(title);
+  try {
+    const qs = new URLSearchParams({ term: `${artist} ${title}`, entity: "song", limit: "12" });
+    const resp = await fetch(`https://itunes.apple.com/search?${qs}`, { signal: AbortSignal.timeout(4500) });
+    if (resp.ok) {
+      const data = await resp.json();
+      const cands: Array<[number, number, number, number, string, number | null, string | null]> = [];
+      for (const it of data?.results || []) {
+        const ia = normKey(it.artistName || "");
+        const itn = normKey(it.trackName || "");
+        if (an && !(an.includes(ia) || ia.includes(an))) continue;
+        if (!(tn.includes(itn) || itn.includes(tn))) continue;
+        const rawAlb = String(it.collectionName || "").trim();
+        if (!rawAlb) continue;
+        const albN = normKey(rawAlb);
+        const isComp = compWords.some((w) => albN.includes(w)) || ["en vivo", "live", "unplugged"].some((w) => itn.includes(w)) ? 1 : 0;
+        const isSingle = albN.endsWith(" single") || albN.endsWith(" ep") ? 1 : 0;
+        const y = Number(String(it.releaseDate || "").slice(0, 4)) || 9999;
+        const cleanAlb = rawAlb.replace(/\s*-\s*(Single|EP)$/i, "").trim();
+        const art = it.artworkUrl100 ? String(it.artworkUrl100).replace(/\d+x\d+bb/, "1000x1000bb") : null;
+        cands.push([isComp, isSingle, y, rawAlb.length, cleanAlb, y < 9999 ? y : null, art]);
+      }
+      if (cands.length > 0) {
+        cands.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2] || a[3] - b[3]);
+        return { album: cands[0][4], year: cands[0][5], coverUrl: cands[0][6] };
+      }
+    }
+  } catch {
+    // ignore
+  }
+  return { album: title || "Sencillos", year: null, coverUrl: null };
+}
+
 export default async (req: Request) => {
   try {
     const body = await req.json().catch(() => ({}));
@@ -208,7 +244,10 @@ export default async (req: Request) => {
     const rawTitle = String(oembed.title || `Video ${videoId}`);
     const rawAuthor = String(oembed.author_name || "YouTube");
     const { artist, title } = parseArtistTitle(rawTitle, rawAuthor);
-    const artistPhotoUrl = await fetchArtistPhotoUrl(artist);
+    const [artistPhotoUrl, albumMeta] = await Promise.all([
+      fetchArtistPhotoUrl(artist),
+      fetchAlbumMeta(artist, title),
+    ]);
 
     return Response.json({
       id: videoId,
@@ -216,6 +255,9 @@ export default async (req: Request) => {
       title: rawTitle,
       clean_title: title,
       clean_artist: artist,
+      clean_album: albumMeta.album,
+      album_year: albumMeta.year,
+      album_cover_url: albumMeta.coverUrl,
       author: cleanChannel(rawAuthor),
       thumbnail: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
       artist_photo_url: artistPhotoUrl,
